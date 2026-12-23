@@ -1,0 +1,1344 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native';
+import Constants from "expo-constants";
+import * as Device from 'expo-device';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+    ActivityIndicator,
+    BackHandler,
+    Image,
+    KeyboardAvoidingView,
+    Platform,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
+} from 'react-native';
+import PhoneInput from 'react-native-phone-number-input';
+import { SafeAreaView } from "react-native-safe-area-context";
+import Feather from '@expo/vector-icons/Feather';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import Logo from '../../../assets/EmployeeLogo.png';
+import { showToast } from "../../Components/Custom/Toast";
+import { clearEmployeeToken, setEmployeeToken } from "../../utils/secureTokenStorage";
+import { getLanguageFlag } from '../../constants/languages';
+import { useTranslation } from '../../context/translation';
+import theme from '../../styles/theme';
+import {
+    getEmployeePushToken,
+    markEmployeePushTokenRegistered,
+    registerEmployeePushToken,
+} from '../../utils/pushNotifications';
+
+const OTP_LENGTH = 6;
+const IS_DEMO_ENABLED = true;
+const DEFAULT_DEMO_OTP = IS_DEMO_ENABLED ? '123456' : '';
+
+const DEMO_ACCOUNTS = [
+    {
+        id: 'cashier',
+        roleKey: 'Cashier',
+        title: 'Cashier',
+        rawPhone: '+61298761006',
+        nationalNumber: '298761006',
+        countryCode: 'AU',
+        iconName: 'point-of-sale',
+        badgeBg: '#E8F5E9',
+        badgeColor: '#2E7D32',
+    },
+    {
+        id: 'headchef',
+        roleKey: 'Head Chef',
+        title: 'Head Chef',
+        rawPhone: '+12125551002',
+        nationalNumber: '2125551002',
+        countryCode: 'US',
+        iconName: 'restaurant',
+        badgeBg: '#FFF3E0',
+        badgeColor: '#E65100',
+    },
+    {
+        id: 'chef',
+        roleKey: 'Chef',
+        title: 'Chef',
+        rawPhone: '+81355551010',
+        nationalNumber: '355551010',
+        countryCode: 'JP',
+        iconName: 'outdoor-grill',
+        badgeBg: '#FBE9E7',
+        badgeColor: '#D84315',
+    },
+    {
+        id: 'waiter',
+        roleKey: 'Waiter',
+        title: 'Waiter',
+        rawPhone: '+14165551008',
+        nationalNumber: '4165551008',
+        countryCode: 'CA',
+        iconName: 'room-service',
+        badgeBg: '#E3F2FD',
+        badgeColor: '#1565C0',
+    },
+    {
+        id: 'host',
+        roleKey: 'Host',
+        title: 'Host',
+        rawPhone: '+33142681012',
+        nationalNumber: '142681012',
+        countryCode: 'FR',
+        iconName: 'table-restaurant',
+        badgeBg: '#F3E5F5',
+        badgeColor: '#6A1B9A',
+    },
+    {
+        id: 'deliverydriver',
+        roleKey: 'Delivery Driver',
+        title: 'Delivery Driver',
+        rawPhone: '+97143621014',
+        nationalNumber: '43621014',
+        countryCode: 'AE',
+        iconName: 'delivery-dining',
+        badgeBg: '#E0F2F1',
+        badgeColor: '#00695C',
+    },
+];
+
+const maskPhoneForDisplay = (raw) => {
+    if (!raw || typeof raw !== 'string') return '';
+    const trimmed = raw.trim();
+    const hasPlus = trimmed.startsWith('+');
+    const digits = trimmed.replace(/\D/g, '');
+    if (digits.length <= 4) {
+        return hasPlus ? `+${digits}` : digits || '';
+    }
+    const last4 = digits.slice(-4);
+    const maskedCount = digits.length - 4;
+    const stars = '•'.repeat(Math.min(maskedCount, 6));
+    return hasPlus ? `+${stars}${last4}` : `${stars}${last4}`;
+};
+
+const SignIn = () => {
+    const { getTranslation, currentLocale } = useTranslation();
+    const [mobileNumber, setMobileNumber] = useState('');
+    const [mobileNumberError, setMobileNumberError] = useState('');
+    const [countryCode, setCountryCode] = useState('IN');
+    const [nationalNumber, setNationalNumber] = useState('');
+    const [phoneInputKey, setPhoneInputKey] = useState(0);
+    const [selectedDemoId, setSelectedDemoId] = useState(null);
+    const [isOtpSent, setIsOtpSent] = useState(false);
+    const [otp, setOtp] = useState('');
+    const [otpError, setOtpError] = useState('');
+    const [loading, setLoading] = useState(false);
+    const [resending, setResending] = useState(false);
+    const [resendTimer, setResendTimer] = useState(0);
+    const [currentFlag, setCurrentFlag] = useState('🇺🇸');
+    const [isFocused, setIsFocused] = useState(false);
+    const [isOtpFocused, setIsOtpFocused] = useState(false);
+    const navigation = useNavigation();
+    const BACKEND_URL = Constants.expoConfig?.extra?.BACKEND_URL || Constants.manifest?.extra?.BACKEND_URL || process.env.EXPO_PUBLIC_BACKEND_URL || "";
+    const phoneInput = useRef(null);
+    const otpInputRef = useRef(null);
+
+    useEffect(() => {
+        const flag = getLanguageFlag(currentLocale);
+        setCurrentFlag(flag || '🇺🇸');
+    }, [currentLocale]);
+
+    useEffect(() => {
+        let interval = null;
+        if (isOtpSent && resendTimer > 0) {
+            interval = setInterval(() => {
+                setResendTimer((prev) => (prev > 0 ? prev - 1 : 0));
+            }, 1000);
+        }
+        return () => {
+            if (interval) clearInterval(interval);
+        };
+    }, [isOtpSent, resendTimer]);
+
+    useFocusEffect(
+        useCallback(() => {
+            const backHandler = BackHandler.addEventListener(
+                'hardwareBackPress',
+                () => {
+                    if (isOtpSent) {
+                        setIsOtpSent(false);
+                        setOtp('');
+                        setOtpError('');
+                        return true;
+                    }
+                    BackHandler.exitApp();
+                    return true;
+                }
+            );
+
+            return () => backHandler.remove();
+        }, [isOtpSent])
+    );
+
+    const validateMobileNumber = (number) => {
+        if (!number || !number.trim()) return getTranslation('mobilenumberisrequired');
+        if (phoneInput.current && !phoneInput.current.isValidNumber(number)) {
+            return getTranslation('invalidphonenumber');
+        }
+        return null;
+    };
+
+    const phoneSendErrors = {
+        "Phone number is required": getTranslation('phonenumberisrequired'),
+        "Invalid phone number format": getTranslation('invaildphonenumberformat'),
+        "No account found for this phone number.": getTranslation('noaccountfoundforthisphonenumber'),
+        "Invalid phone number. Please provide a valid phone number with country code.": getTranslation('invalidphonenumberpleaseprovideavalidphonewithcountrycode'),
+        "SMS sending rate limit exceeded. Please try again later.": getTranslation('smssendingratelimitexceededpleaseretrylater'),
+    };
+
+    const otpVerifyErrors = {
+        "Invalid OTP format. OTP must be 6 digits.": getTranslation('invalidotpformatotpmustbe6digits'),
+        "OTP not found or expired. Please request a new OTP.": getTranslation('otpnotfoundsendanewotp'),
+        "OTP has expired. Please request a new OTP.": getTranslation('otpexpiredsendanewotp'),
+        "Maximum verification attempts exceeded. Please request a new OTP.": getTranslation('maximumverificationattemptsexceededpleaserequestanewotp'),
+    };
+
+    const getDeviceDetails = () => {
+        try {
+            const rawDeviceName = Device?.deviceName;
+            const modelName = Device?.modelName;
+            const brand = Device?.brand;
+            const appVersion = Constants?.expoConfig?.version;
+
+            const deviceName = brand || modelName || rawDeviceName || Platform.OS;
+            const browserdetails = `SavoryOps Employee App v${appVersion}`.trim();
+
+            return {
+                device: deviceName,
+                browserdetails: browserdetails,
+            };
+        } catch {
+            const os = Platform.OS === 'ios' ? 'iOS' : 'Android';
+            return {
+                device: `${os} Device`,
+                browserdetails: 'SavoryOps Employee App v3.1.8',
+            };
+        }
+    };
+
+    const getPublicIpAddress = async () => {
+        try {
+            const response = await fetch('https://api.ipify.org?format=json');
+            if (response && response.ok) {
+                const data = await response.json();
+                if (data && data.ip) return data.ip;
+            }
+        } catch {
+            // ignore network failure
+        }
+        return 'Unknown';
+    };
+    const handleSendOtp = async () => {
+        setMobileNumberError('');
+
+        const phoneErr = validateMobileNumber(mobileNumber);
+        if (phoneErr) {
+            setMobileNumberError(phoneErr);
+            return;
+        }
+        if (phoneInput.current && !phoneInput.current.isValidNumber(mobileNumber)) {
+            setMobileNumberError(getTranslation('pleaseentervalidphonenumber'));
+            return;
+        }
+
+        setLoading(true);
+        const phoneNumber = mobileNumber.trim();
+        try {
+            const deviceInfo = getDeviceDetails();
+            const ipaddress = await getPublicIpAddress();
+            const response = await fetch(`${BACKEND_URL}/Employee/General/SigninPhoneSendOtp`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-user': 'employee' },
+                body: JSON.stringify({
+                    phone: phoneNumber,
+                    device: deviceInfo.device,
+                    ipaddress: ipaddress,
+                }),
+            });
+            let data;
+            try {
+                data = await response.json();
+            } catch {
+                showToast('error', getTranslation('loginfailed'), getTranslation('somethingWentWrong'));
+                return;
+            }
+            if (response.ok) {
+                showToast(
+                    'success',
+                    getTranslation('signinphoneotpsenttitle'),
+                    getTranslation('signinphoneotpsentmessage')
+                );
+                setIsOtpSent(true);
+                setResendTimer(30);
+                setOtp('');
+                setOtpError('');
+                setTimeout(() => {
+                    otpInputRef.current?.focus();
+                }, 200);
+            } else {
+                showToast(
+                    'error',
+                    getTranslation('loginfailed'),
+                    phoneSendErrors[data.message] || data?.message || getTranslation('somethingWentWrong')
+                );
+            }
+        } catch {
+            showToast('error', getTranslation('error'), getTranslation('somethingWentWrong'));
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleResendOtp = async () => {
+        if (resendTimer > 0 || resending) return;
+        setResending(true);
+        setOtpError('');
+        const phoneNumber = mobileNumber.trim();
+        try {
+            const deviceInfo = getDeviceDetails();
+            const ipaddress = await getPublicIpAddress();
+            const response = await fetch(`${BACKEND_URL}/Employee/General/SigninPhoneSendOtp`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-user': 'employee' },
+                body: JSON.stringify({
+                    phone: phoneNumber,
+                    device: deviceInfo.device,
+                    ipaddress: ipaddress,
+                }),
+            });
+            let data;
+            try {
+                data = await response.json();
+            } catch {
+                showToast('error', getTranslation('error'), getTranslation('somethingWentWrong'));
+                return;
+            }
+            if (response.ok) {
+                showToast(
+                    'success',
+                    getTranslation('signinphoneotpsenttitle'),
+                    getTranslation('signinphoneotpsentmessage')
+                );
+                setResendTimer(30);
+                setOtp('');
+                setTimeout(() => {
+                    otpInputRef.current?.focus();
+                }, 200);
+            } else {
+                showToast(
+                    'error',
+                    getTranslation('error'),
+                    phoneSendErrors[data.message] || data?.message || getTranslation('somethingWentWrong')
+                );
+            }
+        } catch {
+            showToast('error', getTranslation('error'), getTranslation('somethingWentWrong'));
+        } finally {
+            setResending(false);
+        }
+    };
+
+    const verifyPhoneLogin = async (phoneNumber, otpCode, isManualOtp = true) => {
+        setOtpError('');
+        setLoading(true);
+        try {
+            const deviceInfo = getDeviceDetails();
+            const ipaddress = await getPublicIpAddress();
+            const fcmToken = await Promise.race([
+                getEmployeePushToken({ requestPermission: false }),
+                new Promise((resolve) => setTimeout(() => resolve(null), 1000)),
+            ]);
+            const response = await fetch(`${BACKEND_URL}/Employee/General/SigninPhoneVerify`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-user': 'employee' },
+                body: JSON.stringify({
+                    phone: phoneNumber,
+                    otp: otpCode,
+                    device: deviceInfo.device,
+                    browserdetails: deviceInfo.browserdetails,
+                    ...(fcmToken ? { fcmToken } : {}),
+                    ipaddress: ipaddress,
+                }),
+            });
+            let data;
+            try {
+                data = await response.json();
+            } catch {
+                showToast('error', getTranslation('error'), getTranslation('somethingWentWrong'));
+                return;
+            }
+            if (response.ok) {
+                const savedLanguageCode = await AsyncStorage.getItem('savoryopsemployeelanguagecode');
+                const savedLanguageName = await AsyncStorage.getItem('savoryopsemployeelangugage');
+                await AsyncStorage.clear();
+                await clearEmployeeToken();
+                if (savedLanguageCode) await AsyncStorage.setItem('savoryopsemployeelanguagecode', savedLanguageCode);
+                if (savedLanguageName) await AsyncStorage.setItem('savoryopsemployeelangugage', savedLanguageName);
+                if (data.role) await AsyncStorage.setItem('employeerole', data.role);
+                if (data.employeename) await AsyncStorage.setItem('employeename', data.employeename);
+                if (data.token) {
+                    await setEmployeeToken(data.token);
+                    if (fcmToken) {
+                        await markEmployeePushTokenRegistered(data.token, fcmToken);
+                    } else {
+                        void registerEmployeePushToken(data.token, { requestPermission: true });
+                    }
+                }
+                if (data.id) await AsyncStorage.setItem('employeeid', String(data.id));
+                if (data.employeeid) await AsyncStorage.setItem('employeeId', String(data.employeeid));
+                if (data.dateformat ?? data.dateFormat) await AsyncStorage.setItem('DateFormat', data.dateformat ?? data.dateFormat);
+                if (data.timeformat ?? data.timeFormat) await AsyncStorage.setItem('TimeFormat', data.timeformat ?? data.timeFormat);
+                if (data.timezone ?? data.timeZone) await AsyncStorage.setItem('TimeZone', data.timezone ?? data.timeZone);
+
+                showToast(
+                    'success',
+                    getTranslation('loginsuccessfull'),
+                    getTranslation('welcomebackyouhavesuccessfullysignedin')
+                );
+
+                navigation.dispatch(
+                    CommonActions.reset({
+                        index: 0,
+                        routes: [{ name: 'MainApp' }],
+                    })
+                );
+            } else {
+                const msg = otpVerifyErrors[data.message] || data?.message || getTranslation('somethingWentWrong');
+                if (isManualOtp) setOtpError(msg);
+                showToast('error', getTranslation('error'), msg);
+            }
+        } catch {
+            showToast('error', getTranslation('error'), getTranslation('somethingWentWrong'));
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleVerifyOtp = async () => {
+        if (otp.length !== OTP_LENGTH) {
+            setOtpError(getTranslation('forgotpasswordotprequired'));
+            return;
+        }
+        const phoneNumber = mobileNumber.trim();
+        if (!phoneNumber) {
+            setIsOtpSent(false);
+            return;
+        }
+
+        await verifyPhoneLogin(phoneNumber, otp, true);
+    };
+
+    const handleBackToPhone = () => {
+        setIsOtpSent(false);
+        setOtp('');
+        setOtpError('');
+    };
+
+    const handleDemoLogin = async (demo) => {
+        if (!IS_DEMO_ENABLED || !DEFAULT_DEMO_OTP || loading) return;
+        if (isOtpSent) {
+            setIsOtpSent(false);
+            setOtp('');
+            setOtpError('');
+        }
+        setMobileNumberError('');
+        setCountryCode(demo.countryCode);
+        setNationalNumber(demo.nationalNumber);
+        setMobileNumber(demo.rawPhone);
+        setPhoneInputKey((prev) => prev + 1);
+        setSelectedDemoId(demo.id);
+
+        await verifyPhoneLogin(demo.rawPhone, DEFAULT_DEMO_OTP, false);
+    };
+
+    const handleLanguagePress = () => navigation.navigate('Language');
+
+    const handleAction = isOtpSent ? handleVerifyOtp : handleSendOtp;
+    const actionDisabled = loading || (isOtpSent ? otp.trim().length !== OTP_LENGTH : mobileNumber.trim() === "");
+
+    return (
+        <SafeAreaView style={styles.safeArea}>
+            {/* Top Navigation Bar */}
+            <View style={styles.topBar}>
+                <TouchableOpacity
+                    onPress={handleLanguagePress}
+                    style={styles.languagePill}
+                    activeOpacity={0.7}
+                >
+                    <Text style={styles.flagText}>{currentFlag}</Text>
+                    <Text style={styles.languageText}>{currentLocale ? currentLocale.toUpperCase() : ''}</Text>
+                    <MaterialIcons name="keyboard-arrow-down" size={16} color={theme.colors.textSecondary} />
+                </TouchableOpacity>
+            </View>
+
+            <KeyboardAvoidingView
+                style={styles.keyboardView}
+                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+            >
+                <ScrollView
+                    contentContainerStyle={styles.scrollContainer}
+                    keyboardShouldPersistTaps="handled"
+                    showsVerticalScrollIndicator={false}
+                >
+                    <View style={styles.mainContent}>
+                        {/* Hero & Logo Section */}
+                        <View style={styles.heroSection}>
+                            <View style={styles.logoCard}>
+                                <Image source={Logo} style={styles.logoImage} resizeMode="contain" />
+                            </View>
+                            <Text style={styles.title}>
+                                {isOtpSent ? getTranslation("signinphoneotpverifytitle") : getTranslation("signin")}
+                            </Text>
+                            <Text style={styles.subtitle}>
+                                {isOtpSent ? getTranslation("signinphoneotpscreenhint") : getTranslation("signinwithphone")}
+                            </Text>
+                        </View>
+
+                        {/* Modern Form Card */}
+                        <View style={styles.formCard}>
+                            {isOtpSent ? (
+                                <>
+                                    {/* SMS Info Hint Card */}
+                                    <View style={styles.hintCard}>
+                                        <MaterialIcons
+                                            name="sms"
+                                            size={20}
+                                            color={theme.colors.primaryDark}
+                                            style={styles.hintIcon}
+                                        />
+                                        <Text style={styles.hintText}>{getTranslation("signinphoneotpscreenhint")}</Text>
+                                    </View>
+
+                                    {/* Phone Number Preview & Change Option */}
+                                    <View style={styles.phoneSummaryContainer}>
+                                        <View style={styles.phoneSummaryLeft}>
+                                            <View style={styles.phoneSummaryIconBox}>
+                                                <Feather name="phone" size={15} color={theme.colors.primaryDark} />
+                                            </View>
+                                            <View style={styles.phoneSummaryDetails}>
+                                                <Text style={styles.phoneSummaryLabel}>{getTranslation("phonenumber")}</Text>
+                                                <Text style={styles.phoneSummaryValue} numberOfLines={1}>
+                                                    {maskPhoneForDisplay(mobileNumber)}
+                                                </Text>
+                                            </View>
+                                        </View>
+                                        <TouchableOpacity
+                                            onPress={handleBackToPhone}
+                                            style={styles.editPhoneButton}
+                                            activeOpacity={0.7}
+                                        >
+                                            <Feather name="edit-2" size={13} color={theme.colors.primaryDark} />
+                                            <Text style={styles.editPhoneText}>{getTranslation("modify")}</Text>
+                                        </TouchableOpacity>
+                                    </View>
+
+                                    {/* OTP Input Label */}
+                                    <View style={styles.inputLabelRow}>
+                                        <Feather name="shield" size={14} color={theme.colors.primaryDark} style={styles.inputLabelIcon} />
+                                        <Text style={styles.inputLabel}>
+                                            {getTranslation("forgotpasswordenterotplabel")}
+                                            <Text style={styles.requiredAsterisk}> *</Text>
+                                        </Text>
+                                    </View>
+
+                                    {/* 6-Digit OTP Boxes */}
+                                    <TouchableOpacity
+                                        activeOpacity={1}
+                                        onPress={() => otpInputRef.current?.focus()}
+                                        style={styles.otpBoxesRow}
+                                    >
+                                        {[0, 1, 2, 3, 4, 5].map((index) => {
+                                            const digit = otp[index] || '';
+                                            const isCurrent = isOtpFocused && (index === otp.length || (index === 5 && otp.length === 6));
+                                            return (
+                                                <View
+                                                    key={index}
+                                                    style={[
+                                                        styles.otpBox,
+                                                        digit ? styles.otpBoxFilled : null,
+                                                        isCurrent ? styles.otpBoxFocused : null,
+                                                        otpError ? styles.otpBoxError : null,
+                                                    ]}
+                                                >
+                                                    <Text style={styles.otpBoxText}>{digit}</Text>
+                                                </View>
+                                            );
+                                        })}
+                                        <TextInput
+                                            ref={otpInputRef}
+                                            value={otp}
+                                            onChangeText={(text) => {
+                                                const cleaned = text.replace(/[^0-9]/g, '').slice(0, 6);
+                                                setOtp(cleaned);
+                                                if (otpError) setOtpError('');
+                                            }}
+                                            keyboardType="number-pad"
+                                            maxLength={OTP_LENGTH}
+                                            autoFocus={true}
+                                            onFocus={() => setIsOtpFocused(true)}
+                                            onBlur={() => setIsOtpFocused(false)}
+                                            style={styles.hiddenTextInput}
+                                            caretHidden={true}
+                                        />
+                                    </TouchableOpacity>
+
+                                    {!!otpError && (
+                                        <View style={styles.errorRow}>
+                                            <MaterialIcons name="error-outline" size={14} color={theme.colors.error} />
+                                            <Text style={styles.errorText}>{otpError}</Text>
+                                        </View>
+                                    )}
+
+                                    {/* Resend Section */}
+                                    <View style={styles.resendContainer}>
+                                        {resendTimer > 0 ? (
+                                            <View style={styles.resendCountdownRow}>
+                                                <Feather name="clock" size={13} color={theme.colors.textSecondary} />
+                                                <Text style={styles.resendCountdownText}>
+                                                    {getTranslation("resendin")} {resendTimer}s
+                                                </Text>
+                                            </View>
+                                        ) : (
+                                            <TouchableOpacity
+                                                onPress={handleResendOtp}
+                                                disabled={resending || loading}
+                                                activeOpacity={0.7}
+                                                style={styles.resendActiveButton}
+                                            >
+                                                {resending ? (
+                                                    <ActivityIndicator size="small" color={theme.colors.primaryDark} />
+                                                ) : (
+                                                    <View style={styles.resendActiveRow}>
+                                                        <Feather name="rotate-cw" size={13} color={theme.colors.primaryDark} />
+                                                        <Text style={styles.resendActiveText}>{getTranslation("resendotp")}</Text>
+                                                    </View>
+                                                )}
+                                            </TouchableOpacity>
+                                        )}
+                                    </View>
+                                </>
+                            ) : (
+                                <>
+                                    <View style={styles.inputLabelRow}>
+                                        <Feather name="phone" size={14} color={theme.colors.primaryDark} style={styles.inputLabelIcon} />
+                                        <Text style={styles.inputLabel}>
+                                            {getTranslation("phonenumber")}
+                                            <Text style={styles.requiredAsterisk}> *</Text>
+                                        </Text>
+                                    </View>
+
+                                    <View style={[
+                                        styles.phoneInputWrapper,
+                                        isFocused && styles.phoneInputWrapperFocused,
+                                        !!mobileNumberError && styles.phoneInputWrapperError,
+                                    ]}>
+                                        <PhoneInput
+                                            key={phoneInputKey}
+                                            ref={phoneInput}
+                                            defaultCode={countryCode}
+                                            defaultValue={nationalNumber}
+                                            onChangeFormattedText={(text) => {
+                                                setMobileNumber(text);
+                                                if (mobileNumberError) setMobileNumberError('');
+                                                const matchingDemo = DEMO_ACCOUNTS.find(
+                                                    (d) => d.rawPhone === text || d.phone === text || d.nationalNumber === text
+                                                );
+                                                setSelectedDemoId(matchingDemo ? matchingDemo.id : null);
+                                            }}
+                                            onChangeText={(text) => {
+                                                setNationalNumber(text);
+                                            }}
+                                            onChangeCountry={(country) => {
+                                                setCountryCode(country.cca2);
+                                            }}
+                                            containerStyle={styles.phoneInputContainer}
+                                            textContainerStyle={styles.phoneInputTextContainer}
+                                            countryPickerButtonStyle={styles.countryPickerButton}
+                                            textInputStyle={styles.phoneTextInputStyle}
+                                            codeTextStyle={styles.phoneCodeTextStyle}
+                                            withShadow={false}
+                                            autoFocus={false}
+                                            textInputProps={{
+                                                placeholderTextColor: theme.colors.textLight,
+                                                onFocus: () => setIsFocused(true),
+                                                onBlur: () => {
+                                                    setIsFocused(false);
+                                                    setMobileNumberError(validateMobileNumber(mobileNumber) || '');
+                                                },
+                                            }}
+                                        />
+                                    </View>
+
+                                    {!!mobileNumberError && (
+                                        <View style={styles.errorRow}>
+                                            <MaterialIcons name="error-outline" size={14} color={theme.colors.error} />
+                                            <Text style={styles.errorText}>{mobileNumberError}</Text>
+                                        </View>
+                                    )}
+                                </>
+                            )}
+
+                            {/* Action Button */}
+                            <TouchableOpacity
+                                onPress={handleAction}
+                                disabled={actionDisabled}
+                                activeOpacity={0.85}
+                                style={[
+                                    styles.submitButtonContainer,
+                                    actionDisabled && styles.submitButtonDisabled,
+                                ]}
+                            >
+                                <LinearGradient
+                                    colors={actionDisabled
+                                        ? ['#C4D7BD', '#B5CEAB']
+                                        : [theme.colors.gradientPrimaryStart || '#8AB17D', theme.colors.gradientPrimaryEnd || '#6F9A61']
+                                    }
+                                    start={{ x: 0, y: 0 }}
+                                    end={{ x: 1, y: 1 }}
+                                    style={styles.submitButtonGradient}
+                                >
+                                    {loading ? (
+                                        <ActivityIndicator size="small" color="#FFFFFF" />
+                                    ) : (
+                                        <View style={styles.buttonContentRow}>
+                                            <Text style={styles.submitButtonText}>
+                                                {isOtpSent ? getTranslation("forgotpasswordverifyotpbutton") : getTranslation("login")}
+                                            </Text>
+                                            <Feather
+                                                name={isOtpSent ? "check" : "arrow-right"}
+                                                size={18}
+                                                color="#FFFFFF"
+                                                style={styles.buttonArrowIcon}
+                                            />
+                                        </View>
+                                    )}
+                                </LinearGradient>
+                            </TouchableOpacity>
+                        </View>
+
+                        {/* Demo Accounts Section - Displayed Below the Login Section (Dev only, hidden during OTP step) */}
+                        {IS_DEMO_ENABLED && !isOtpSent && (
+                            <View style={styles.demoCard}>
+                                <View style={styles.demoHeaderRow}>
+                                    <View style={styles.demoHeaderLeft}>
+                                        <View style={styles.demoIconBadge}>
+                                            <Feather name="zap" size={14} color={theme.colors.primaryDark} />
+                                        </View>
+                                        <View style={styles.demoHeaderTextCol}>
+                                            <Text style={styles.demoSectionTitle}>
+                                                {getTranslation("demoaccounts")}
+                                            </Text>
+                                            <Text style={styles.demoSectionSubtitle}>
+                                                {getTranslation("demoaccountshint")}
+                                            </Text>
+                                        </View>
+                                    </View>
+                                    <View style={styles.demoOtpBadge}>
+                                        <Feather name="key" size={10} color={theme.colors.primaryDark} style={styles.demoOtpIcon} />
+                                        <Text style={styles.demoOtpBadgeText}>{getTranslation("masterotp")}</Text>
+                                    </View>
+                                </View>
+
+                                {/* 2-Column Responsive Grid of Demo Roles */}
+                                <View style={styles.demoGrid}>
+                                    {DEMO_ACCOUNTS.map((demo) => {
+                                        const isSelected = selectedDemoId === demo.id;
+                                        const isDemoLoading = loading && isSelected;
+                                        return (
+                                            <TouchableOpacity
+                                                key={demo.id}
+                                                activeOpacity={0.75}
+                                                disabled={loading}
+                                                onPress={() => handleDemoLogin(demo)}
+                                                style={[
+                                                    styles.demoRoleButton,
+                                                    isSelected && styles.demoRoleButtonSelected,
+                                                    loading && !isSelected && styles.demoRoleButtonDisabled,
+                                                ]}
+                                            >
+                                                <View
+                                                    style={[
+                                                        styles.demoRoleIconBox,
+                                                        { backgroundColor: isSelected ? theme.colors.primaryDark : demo.badgeBg },
+                                                    ]}
+                                                >
+                                                    {isDemoLoading ? (
+                                                        <ActivityIndicator size="small" color="#FFFFFF" />
+                                                    ) : (
+                                                        <MaterialIcons
+                                                            name={demo.iconName}
+                                                            size={16}
+                                                            color={isSelected ? '#FFFFFF' : demo.badgeColor}
+                                                        />
+                                                    )}
+                                                </View>
+                                                <Text
+                                                    style={[
+                                                        styles.demoRoleTitle,
+                                                        isSelected && styles.demoRoleTitleSelected,
+                                                    ]}
+                                                    numberOfLines={1}
+                                                >
+                                                    {getTranslation(demo.roleKey)}
+                                                </Text>
+                                                {isSelected && !isDemoLoading && (
+                                                    <View style={styles.selectedCheckBadge}>
+                                                        <Feather name="check" size={10} color="#FFFFFF" />
+                                                    </View>
+                                                )}
+                                            </TouchableOpacity>
+                                        );
+                                    })}
+                                </View>
+
+                                <View style={styles.demoFootnoteRow}>
+                                    <Feather name="info" size={12} color={theme.colors.textTertiary} style={styles.demoFootnoteIcon} />
+                                    <Text style={styles.demoFootnoteText}>
+                                        {getTranslation("taptoautofill")} • {getTranslation("masterotphint")}
+                                    </Text>
+                                </View>
+                            </View>
+                        )}
+                    </View>
+                </ScrollView>
+            </KeyboardAvoidingView>
+        </SafeAreaView>
+    );
+};
+
+const styles = StyleSheet.create({
+    safeArea: {
+        flex: 1,
+        backgroundColor: '#FAFCF8',
+    },
+    demoOtpIcon: {
+        marginRight: 3,
+    },
+    demoRoleButtonDisabled: {
+        opacity: 0.6,
+    },
+    demoFootnoteIcon: {
+        marginRight: 5,
+    },
+    keyboardView: {
+        flex: 1,
+    },
+    topBar: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+        paddingHorizontal: 20,
+        paddingTop: 8,
+        paddingBottom: 4,
+    },
+    languagePill: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#FFFFFF',
+        paddingHorizontal: 12,
+        paddingVertical: 6,
+        borderRadius: 20,
+        borderWidth: 1,
+        borderColor: '#E6EAE4',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 3,
+        elevation: 1,
+    },
+    flagText: {
+        fontSize: 16,
+        marginRight: 5,
+    },
+    languageText: {
+        fontSize: 12,
+        fontWeight: theme.fontWeights.semibold,
+        color: theme.colors.textPrimary,
+        fontFamily: theme.fontFamily.default,
+        marginRight: 2,
+    },
+    scrollContainer: {
+        flexGrow: 1,
+        justifyContent: 'center',
+        paddingHorizontal: 20,
+        paddingTop: 12,
+        paddingBottom: 32,
+    },
+    mainContent: {
+        width: '100%',
+        maxWidth: 420,
+        alignSelf: 'center',
+    },
+    heroSection: {
+        alignItems: 'center',
+        marginBottom: 20,
+    },
+    logoCard: {
+        width: 220,
+        height: 150,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 16,
+    },
+    logoImage: {
+        width: '100%',
+        height: '100%',
+    },
+    title: {
+        fontSize: 26,
+        fontWeight: theme.fontWeights.bold,
+        color: '#1F2D1D',
+        textAlign: 'center',
+        marginBottom: 6,
+        fontFamily: theme.fontFamily.default,
+        letterSpacing: -0.3,
+    },
+    subtitle: {
+        fontSize: 14,
+        color: theme.colors.textTertiary,
+        textAlign: 'center',
+        fontFamily: theme.fontFamily.default,
+        lineHeight: 20,
+        paddingHorizontal: 12,
+    },
+    formCard: {
+        backgroundColor: '#FFFFFF',
+        borderRadius: 22,
+        padding: 20,
+        borderWidth: 1,
+        borderColor: '#E8EFE6',
+        shadowColor: '#1F2D1D',
+        shadowOffset: { width: 0, height: 6 },
+        shadowOpacity: 0.06,
+        shadowRadius: 16,
+        elevation: 3,
+    },
+    hintCard: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#F3F8F1',
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: '#E2EDE0',
+        borderLeftWidth: 4,
+        borderLeftColor: theme.colors.primaryDark,
+        paddingVertical: 10,
+        paddingHorizontal: 12,
+        marginBottom: 16,
+    },
+    hintIcon: {
+        marginRight: 10,
+    },
+    hintText: {
+        flex: 1,
+        fontFamily: theme.fontFamily.default,
+        fontSize: 13,
+        lineHeight: 18,
+        color: theme.colors.textSecondary,
+    },
+    phoneSummaryContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        backgroundColor: '#F3F7F2',
+        borderRadius: 14,
+        paddingHorizontal: 14,
+        paddingVertical: 10,
+        marginBottom: 16,
+        borderWidth: 1,
+        borderColor: '#E2ECE0',
+    },
+    phoneSummaryLeft: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        flex: 1,
+        marginRight: 8,
+    },
+    phoneSummaryIconBox: {
+        width: 32,
+        height: 32,
+        borderRadius: 16,
+        backgroundColor: '#E5EFE2',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginRight: 10,
+    },
+    phoneSummaryDetails: {
+        flex: 1,
+    },
+    phoneSummaryLabel: {
+        fontSize: 11,
+        color: theme.colors.textTertiary,
+        fontFamily: theme.fontFamily.default,
+        textTransform: 'uppercase',
+        letterSpacing: 0.5,
+    },
+    phoneSummaryValue: {
+        fontSize: 14,
+        fontWeight: theme.fontWeights.bold,
+        color: theme.colors.textPrimary,
+        fontFamily: theme.fontFamily.default,
+        marginTop: 1,
+    },
+    editPhoneButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#FFFFFF',
+        paddingHorizontal: 10,
+        paddingVertical: 6,
+        borderRadius: 8,
+        borderWidth: 1,
+        borderColor: '#D4E2D0',
+    },
+    editPhoneText: {
+        fontSize: 12,
+        fontWeight: theme.fontWeights.semibold,
+        color: theme.colors.primaryDark,
+        fontFamily: theme.fontFamily.default,
+        marginLeft: 4,
+    },
+    inputLabelRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginBottom: 8,
+    },
+    inputLabelIcon: {
+        marginRight: 6,
+    },
+    inputLabel: {
+        fontSize: 14,
+        fontWeight: theme.fontWeights.semibold,
+        color: theme.colors.textPrimary,
+        fontFamily: theme.fontFamily.default,
+    },
+    requiredAsterisk: {
+        color: theme.colors.error,
+        fontWeight: theme.fontWeights.bold,
+    },
+    phoneInputWrapper: {
+        borderWidth: 1.5,
+        borderColor: '#DFE7DD',
+        borderRadius: 14,
+        backgroundColor: '#F8FAF7',
+        overflow: 'hidden',
+    },
+    phoneInputWrapperFocused: {
+        borderColor: theme.colors.primary,
+        backgroundColor: '#FFFFFF',
+        shadowColor: theme.colors.primary,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.15,
+        shadowRadius: 5,
+        elevation: 2,
+    },
+    phoneInputWrapperError: {
+        borderColor: theme.colors.error,
+        backgroundColor: '#FFFBFB',
+    },
+    phoneInputContainer: {
+        width: '100%',
+        height: 52,
+        backgroundColor: 'transparent',
+    },
+    phoneInputTextContainer: {
+        backgroundColor: 'transparent',
+        paddingVertical: 0,
+        paddingHorizontal: 0,
+        height: 52,
+        borderLeftWidth: 1,
+        borderLeftColor: '#E5EDE2',
+    },
+    countryPickerButton: {
+        width: 60,
+        height: 52,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    phoneTextInputStyle: {
+        fontFamily: theme.fontFamily.default,
+        fontSize: 15,
+        fontWeight: theme.fontWeights.medium,
+        color: theme.colors.textPrimary,
+        height: 52,
+        paddingLeft: 12,
+    },
+    phoneCodeTextStyle: {
+        fontFamily: theme.fontFamily.default,
+        fontSize: 14,
+        fontWeight: theme.fontWeights.semibold,
+        color: theme.colors.textPrimary,
+    },
+    otpBoxesRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        width: '100%',
+        marginVertical: 10,
+        position: 'relative',
+    },
+    otpBox: {
+        width: 46,
+        height: 54,
+        borderRadius: 12,
+        borderWidth: 1.5,
+        borderColor: '#DFE7DD',
+        backgroundColor: '#F8FAF7',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    otpBoxFilled: {
+        borderColor: theme.colors.primaryDark,
+        backgroundColor: '#FFFFFF',
+    },
+    otpBoxFocused: {
+        borderColor: theme.colors.primary,
+        backgroundColor: '#FFFFFF',
+        shadowColor: theme.colors.primary,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.15,
+        shadowRadius: 4,
+        elevation: 2,
+    },
+    otpBoxError: {
+        borderColor: theme.colors.error,
+        backgroundColor: '#FFFBFB',
+    },
+    otpBoxText: {
+        fontFamily: theme.fontFamily.default,
+        fontSize: 22,
+        fontWeight: theme.fontWeights.bold,
+        color: theme.colors.textPrimary,
+    },
+    hiddenTextInput: {
+        position: 'absolute',
+        width: '100%',
+        height: '100%',
+        opacity: 0.01,
+        color: 'transparent',
+    },
+    resendContainer: {
+        marginTop: 14,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    resendCountdownRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    resendCountdownText: {
+        fontSize: 13,
+        color: theme.colors.textSecondary,
+        fontFamily: theme.fontFamily.default,
+        marginLeft: 6,
+    },
+    resendActiveButton: {
+        paddingVertical: 4,
+        paddingHorizontal: 8,
+    },
+    resendActiveRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    resendActiveText: {
+        fontSize: 13,
+        fontWeight: theme.fontWeights.semibold,
+        color: theme.colors.primaryDark,
+        fontFamily: theme.fontFamily.default,
+        marginLeft: 6,
+        textDecorationLine: 'underline',
+    },
+    errorRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginTop: 4,
+        paddingHorizontal: 2,
+    },
+    errorText: {
+        color: theme.colors.error,
+        fontSize: 12,
+        marginLeft: 4,
+        fontFamily: theme.fontFamily.default,
+    },
+    submitButtonContainer: {
+        width: '100%',
+        marginTop: 18,
+        borderRadius: 14,
+        overflow: 'hidden',
+        shadowColor: theme.colors.primaryDark,
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.28,
+        shadowRadius: 8,
+        elevation: 4,
+    },
+    submitButtonDisabled: {
+        shadowOpacity: 0,
+        elevation: 0,
+    },
+    submitButtonGradient: {
+        paddingVertical: 14,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    buttonContentRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    submitButtonText: {
+        color: '#FFFFFF',
+        fontSize: 16,
+        fontWeight: theme.fontWeights.bold,
+        fontFamily: theme.fontFamily.default,
+        letterSpacing: 0.3,
+    },
+    buttonArrowIcon: {
+        marginLeft: 8,
+    },
+    demoCard: {
+        backgroundColor: '#FFFFFF',
+        borderRadius: 22,
+        padding: 16,
+        marginTop: 18,
+        borderWidth: 1,
+        borderColor: '#E8EFE6',
+        shadowColor: '#1F2D1D',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.05,
+        shadowRadius: 12,
+        elevation: 2,
+    },
+    demoHeaderRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        marginBottom: 14,
+        paddingBottom: 10,
+        borderBottomWidth: 1,
+        borderBottomColor: '#F0F4EE',
+    },
+    demoHeaderLeft: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        flex: 1,
+        marginRight: 8,
+    },
+    demoIconBadge: {
+        width: 28,
+        height: 28,
+        borderRadius: 14,
+        backgroundColor: '#EBF4E8',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginRight: 8,
+    },
+    demoHeaderTextCol: {
+        flex: 1,
+    },
+    demoSectionTitle: {
+        fontSize: 14,
+        fontWeight: theme.fontWeights.bold,
+        color: '#1F2D1D',
+        fontFamily: theme.fontFamily.default,
+        letterSpacing: -0.2,
+    },
+    demoSectionSubtitle: {
+        fontSize: 11,
+        color: theme.colors.textTertiary,
+        fontFamily: theme.fontFamily.default,
+        marginTop: 1,
+    },
+    demoOtpBadge: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#F3F8F1',
+        paddingHorizontal: 8,
+        paddingVertical: 4,
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: '#D8E7D4',
+    },
+    demoOtpBadgeText: {
+        fontSize: 11,
+        fontWeight: theme.fontWeights.bold,
+        color: theme.colors.primaryDark,
+        fontFamily: theme.fontFamily.default,
+    },
+    demoGrid: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'space-between',
+    },
+    demoRoleButton: {
+        width: '48.5%',
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#FAFCF8',
+        borderRadius: 12,
+        paddingVertical: 10,
+        paddingHorizontal: 10,
+        marginBottom: 8,
+        borderWidth: 1.5,
+        borderColor: '#E6ECE4',
+    },
+    demoRoleButtonSelected: {
+        borderColor: theme.colors.primaryDark,
+        backgroundColor: '#F4F9F2',
+        shadowColor: theme.colors.primaryDark,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.12,
+        shadowRadius: 6,
+        elevation: 2,
+    },
+    demoRoleIconBox: {
+        width: 30,
+        height: 30,
+        borderRadius: 8,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginRight: 8,
+    },
+    selectedCheckBadge: {
+        width: 16,
+        height: 16,
+        borderRadius: 8,
+        backgroundColor: theme.colors.primaryDark,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginLeft: 4,
+    },
+    demoRoleTitle: {
+        flex: 1,
+        fontSize: 12.5,
+        fontWeight: theme.fontWeights.bold,
+        color: '#1F2D1D',
+        fontFamily: theme.fontFamily.default,
+    },
+    demoRoleTitleSelected: {
+        color: theme.colors.primaryDark,
+    },
+    demoFootnoteRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginTop: 4,
+        paddingTop: 8,
+        borderTopWidth: 1,
+        borderTopColor: '#F5F8F3',
+    },
+    demoFootnoteText: {
+        fontSize: 11,
+        color: theme.colors.textTertiary,
+        fontFamily: theme.fontFamily.default,
+    },
+});
+
+export default SignIn;
