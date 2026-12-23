@@ -368,10 +368,10 @@ const styles = StyleSheet.create({
         marginLeft: 8,
     },
     headerLogo: {
-        width: 50,
-        height: 50,
+        width: 36,
+        height: 36,
         resizeMode: "contain",
-        marginRight: 2,
+        marginRight: 8,
     },
     headerBrandTextWrap: {
         marginRight: 5,
