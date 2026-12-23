@@ -339,7 +339,7 @@ const TableSelectionModal = ({
                                     onPress={handleScanPress}
                                 >
                                     <LinearGradient
-                                        colors={[theme.colors.primary, theme.colors.primaryDark || '#6F9A61']}
+                                        colors={[theme.colors.primary, theme.colors.primaryDark || '#4B00B5']}
                                         start={{ x: 0, y: 0 }}
                                         end={{ x: 1, y: 1 }}
                                         style={styles.optionIconContainer}

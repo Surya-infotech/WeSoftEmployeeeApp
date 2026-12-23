@@ -699,8 +699,8 @@ const SignIn = () => {
                             >
                                 <LinearGradient
                                     colors={actionDisabled
-                                        ? ['#C4D7BD', '#B5CEAB']
-                                        : [theme.colors.gradientPrimaryStart || '#8AB17D', theme.colors.gradientPrimaryEnd || '#6F9A61']
+                                        ? ['#C8B6FF', '#B7A1F7']
+                                        : [theme.colors.gradientPrimaryStart || '#6200EA', theme.colors.gradientPrimaryEnd || '#4B00B5']
                                     }
                                     start={{ x: 0, y: 0 }}
                                     end={{ x: 1, y: 1 }}
