@@ -122,7 +122,7 @@ const MembershipSection = ({
         : getTranslation('planorderdiscount');
     const hasBreakdown = orderDiscApplied > 0 || redeemed.length > 0;
     const iconName = PLAN_ICON_NAMES[m.icon || 'crown'] || 'workspace-premium';
-    const accentColor = m.badgeColor || '#028802';
+    const accentColor = m.badgeColor || '#6200EA';
 
     return (
       <View style={styles.card}>
@@ -172,7 +172,7 @@ const MembershipSection = ({
             {orderDiscApplied > 0 && (
               <View style={styles.breakdownRow}>
                 <View style={styles.breakdownLabelRow}>
-                  <MaterialIcons name="check-circle-outline" size={13} color="#028802" />
+                  <MaterialIcons name="check-circle-outline" size={13} color="#6200EA" />
                   <Text style={styles.breakdownLabel}>{planDiscountRowLabel}</Text>
                 </View>
                 <Text style={styles.breakdownAmt}>-{formatPrice(orderDiscApplied)}</Text>
@@ -182,7 +182,7 @@ const MembershipSection = ({
             {redeemed.map((r, idx) => (
               <View key={`red_${r.itemid}_${r.periodKey || idx}`} style={styles.breakdownRow}>
                 <View style={styles.breakdownLabelRow}>
-                  <MaterialIcons name="check-circle-outline" size={13} color="#028802" />
+                  <MaterialIcons name="check-circle-outline" size={13} color="#6200EA" />
                   <Text style={styles.breakdownLabel}>
                     {getTranslation('free')} {r.itemname || `${getTranslation('item')} #${r.itemid}`} ×{r.qty}
                   </Text>
@@ -195,7 +195,7 @@ const MembershipSection = ({
 
         {showUnlockHint && (
           <View style={styles.unlockHintBox}>
-            <MaterialIcons name="info-outline" size={14} color="#026B02" />
+            <MaterialIcons name="info-outline" size={14} color="#4B00B5" />
             <Text style={styles.unlockHintText}>
               {getTranslation('addmoretounlockdiscount', {
                 amount: formatPrice(shortfall),
@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
     height: 42,
     paddingHorizontal: 16,
     borderRadius: 10,
-    backgroundColor: '#0d9488',
+    backgroundColor: '#6200EA',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -290,8 +290,8 @@ const styles = StyleSheet.create({
   },
   card: {
     borderWidth: 1,
-    borderColor: '#86EFAC',
-    backgroundColor: '#F0FDF4',
+    borderColor: '#C8B6FF',
+    backgroundColor: '#EDE5FF',
     borderRadius: 14,
     padding: 12,
     gap: 8,
@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 10,
-    backgroundColor: '#028802',
+    backgroundColor: '#6200EA',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -332,7 +332,7 @@ const styles = StyleSheet.create({
     color: '#166534',
   },
   badgePill: {
-    backgroundColor: '#028802',
+    backgroundColor: '#6200EA',
     paddingHorizontal: 6,
     paddingVertical: 1.5,
     borderRadius: 6,
@@ -403,7 +403,7 @@ const styles = StyleSheet.create({
   },
   breakdownAmt: {
     fontSize: 12,
-    color: '#028802',
+    color: '#6200EA',
     fontWeight: '700',
   },
   unlockHintBox: {
@@ -420,7 +420,7 @@ const styles = StyleSheet.create({
   unlockHintText: {
     flex: 1,
     fontSize: 11.5,
-    color: '#026B02',
+    color: '#4B00B5',
     fontWeight: '600',
     lineHeight: 16,
   },

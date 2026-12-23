@@ -20,7 +20,7 @@ const cashierCategoryRailShimmerCountDefault = 9;
 const cashierMenuListShimmerCountDefault = 10;
 const cashierMenuItemListShimmerDefaultCount = 8;
 
-const CATEGORY_RAIL_BG = ['rgba(138,177,125,0.08)', '#FAFCFA', '#F4F8F4'];
+const CATEGORY_RAIL_BG = ['rgba(98,0,234,0.08)', '#F5F6FA', '#EDE5FF'];
 
 // —— Category rail cells (vertical strip) ——
 export const CashierCategoryRailShimmer = ({

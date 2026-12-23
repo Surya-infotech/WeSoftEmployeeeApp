@@ -1001,7 +1001,7 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: theme.borderRadius.lg,
   },
   catCategoryInfoSelected: {
-    backgroundColor: 'rgba(138,177,125,0.08)',
+    backgroundColor: 'rgba(98,0,234,0.08)',
   },
   catCategoryName: {
     fontSize: theme.fontSizes.xs + 1,

@@ -18,7 +18,7 @@ import SearchBar from '../../../Components/Custom/SearchBar/SearchBar';
 const RadioButton = ({ selected, onPress }) => (
     <TouchableOpacity style={styles.radioButtonContainer} onPress={onPress} activeOpacity={0.6}  >
         <LinearGradient
-            colors={selected ? ['#4CAF50', '#45A049'] : ['#FFFFFF', '#F5F5F5']}
+            colors={selected ? ['#6200EA', '#4B00B5'] : ['#FFFFFF', '#F5F5F5']}
             style={styles.radioButton}
         >
             {selected && (
@@ -285,7 +285,7 @@ const Cheflist = () => {
 
     const renderEmployeeItem = ({ item }) => (
         <LinearGradient
-            colors={item.employeeid === selectedEmployeeId ? ['#4CAF50', '#45A049'] : ['#FFFFFF', '#F8F9FA']}
+            colors={item.employeeid === selectedEmployeeId ? ['#6200EA', '#4B00B5'] : ['#FFFFFF', '#F8F9FA']}
             style={[styles.employeeCardContainer, item.employeeid === selectedEmployeeId && styles.selectedEmployeeCard]}
         >
             <TouchableOpacity
@@ -328,7 +328,7 @@ const Cheflist = () => {
                             )}
                         </View>
                         <View style={styles.contactRow}>
-                            <MaterialIcons name="phone" size={14} color={item.employeeid === selectedEmployeeId ? "#E8F5E8" : "#666"} style={styles.contactIcon} />
+                            <MaterialIcons name="phone" size={14} color={item.employeeid === selectedEmployeeId ? "#EDE5FF" : "#666"} style={styles.contactIcon} />
                             <Text style={[styles.employeeDetail, item.employeeid === selectedEmployeeId && styles.selectedEmployeeDetail]}>
                                 {item.mobileNumber}
                                 {item.activeAssignedItems !== null && item.activeAssignedItems !== undefined
@@ -360,7 +360,7 @@ const Cheflist = () => {
 
                 {displayInfo && (
                     <LinearGradient
-                        colors={['#E8F5E9', '#C8E6C9']}
+                        colors={['#EDE5FF', '#C8B6FF']}
                         style={styles.assignmentDetailsContainer}
                     >
                         <Text style={styles.assignmentDetailsText}>{getTranslation("assigning")} {displayInfo}</Text>

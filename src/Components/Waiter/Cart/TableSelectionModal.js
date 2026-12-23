@@ -757,7 +757,7 @@ const styles = StyleSheet.create({
         marginBottom: 3,
     },
     fastBadge: {
-        backgroundColor: '#E8F5E9',
+        backgroundColor: '#EDE5FF',
         paddingHorizontal: 6,
         paddingVertical: 2,
         borderRadius: 6,
@@ -765,7 +765,7 @@ const styles = StyleSheet.create({
     fastBadgeText: {
         fontSize: 10,
         fontWeight: '700',
-        color: '#2E7D32',
+        color: '#6200EA',
     },
     optionDescription: {
         fontSize: 13,

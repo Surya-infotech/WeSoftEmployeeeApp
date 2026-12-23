@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
     },
     priceBadge: {
-        backgroundColor: '#e8f5e9',
+        backgroundColor: '#EDE5FF',
         paddingHorizontal: theme.spacing.sm + 2,
         paddingVertical: theme.spacing.xs,
         borderRadius: theme.borderRadius.md,

@@ -3,7 +3,7 @@ import Icon from '@expo/vector-icons/Feather';
 import { useTranslation } from '../../../context/translation';
 import theme from '../../../styles/theme';
 
-const SearchBar = ({ search, onSearchChange, placeholder = 'searchorders', showClearButton = true, disabled = false, customStyles = {}, searchIconColor = '#4CAF50', borderColor = '#4CAF50', backgroundColor = '#fff', placeholderTextColor = '#aaa', iconBackgroundColor = '#e8f5e9', clearButtonColor = '#4CAF50' }) => {
+const SearchBar = ({ search, onSearchChange, placeholder = 'searchorders', showClearButton = true, disabled = false, customStyles = {}, searchIconColor = '#6200EA', borderColor = '#6200EA', backgroundColor = '#fff', placeholderTextColor = '#aaa', iconBackgroundColor = '#EDE5FF', clearButtonColor = '#6200EA' }) => {
     const { getTranslation } = useTranslation();
 
     const handleClear = () => {
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         paddingHorizontal: 6,
         paddingVertical: 6,
-        shadowColor: '#4CAF50',
+        shadowColor: '#6200EA',
         shadowOffset: {
             width: 0,
             height: 4,
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         marginLeft: 6,
-        shadowColor: '#4CAF50',
+        shadowColor: '#6200EA',
         shadowOffset: {
             width: 0,
             height: 3,

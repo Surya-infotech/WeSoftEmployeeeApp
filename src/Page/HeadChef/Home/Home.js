@@ -78,18 +78,18 @@ const Home = () => {
       defaultData = defaultDayNames.map((dayName) => ({
         value: 0,
         label: getTranslation(dayName.toLowerCase()),
-        frontColor: '#2E7D32',
-        gradientColor: '#E8F5E9',
+        frontColor: '#6200EA',
+        gradientColor: '#EDE5FF',
         dataPointText: '0',
         hideDataPoint: true,
       }));
     } else if (chartPeriod === 'month') {
       defaultData = [
-        { value: 0, label: `${getTranslation('week')} 1`, frontColor: '#2E7D32', gradientColor: '#E8F5E9', dataPointText: '0', hideDataPoint: true },
-        { value: 0, label: `${getTranslation('week')} 2`, frontColor: '#2E7D32', gradientColor: '#E8F5E9', dataPointText: '0', hideDataPoint: true },
-        { value: 0, label: `${getTranslation('week')} 3`, frontColor: '#2E7D32', gradientColor: '#E8F5E9', dataPointText: '0', hideDataPoint: true },
-        { value: 0, label: `${getTranslation('week')} 4`, frontColor: '#2E7D32', gradientColor: '#E8F5E9', dataPointText: '0', hideDataPoint: true },
-        { value: 0, label: `${getTranslation('week')} 5`, frontColor: '#2E7D32', gradientColor: '#E8F5E9', dataPointText: '0', hideDataPoint: true },
+        { value: 0, label: `${getTranslation('week')} 1`, frontColor: '#6200EA', gradientColor: '#EDE5FF', dataPointText: '0', hideDataPoint: true },
+        { value: 0, label: `${getTranslation('week')} 2`, frontColor: '#6200EA', gradientColor: '#EDE5FF', dataPointText: '0', hideDataPoint: true },
+        { value: 0, label: `${getTranslation('week')} 3`, frontColor: '#6200EA', gradientColor: '#EDE5FF', dataPointText: '0', hideDataPoint: true },
+        { value: 0, label: `${getTranslation('week')} 4`, frontColor: '#6200EA', gradientColor: '#EDE5FF', dataPointText: '0', hideDataPoint: true },
+        { value: 0, label: `${getTranslation('week')} 5`, frontColor: '#6200EA', gradientColor: '#EDE5FF', dataPointText: '0', hideDataPoint: true },
       ];
     }
     return defaultData;
@@ -133,8 +133,8 @@ const Home = () => {
               chartData.push({
                 value: value === 0 ? 0 : value,
                 label: getTranslation(dayName.toLowerCase()),
-                frontColor: '#2E7D32',
-                gradientColor: '#E8F5E9',
+                frontColor: '#6200EA',
+                gradientColor: '#EDE5FF',
                 dataPointText: value.toString(),
                 hideDataPoint: value === 0,
               });
@@ -146,8 +146,8 @@ const Home = () => {
               chartData.push({
                 value: weekData.weekCompletedKots || 0,
                 label: `${getTranslation('week')} ${weekData.week}`,
-                frontColor: '#2E7D32',
-                gradientColor: '#E8F5E9',
+                frontColor: '#6200EA',
+                gradientColor: '#EDE5FF',
               });
             });
           }

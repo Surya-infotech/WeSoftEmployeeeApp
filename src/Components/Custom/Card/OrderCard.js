@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         borderWidth: 1,
-        borderColor: (theme.colors.primary || '#4CAF50') + '40',
+        borderColor: (theme.colors.primary || '#6200EA') + '40',
     },
     orderNumber: {
         fontSize: 18,
@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
         paddingVertical: 8,
         borderRadius: 999,
         borderWidth: 1,
-        borderColor: (theme.colors.primary || '#4CAF50') + '30',
+        borderColor: (theme.colors.primary || '#6200EA') + '30',
     },
     dateText: {
         fontSize: 12,

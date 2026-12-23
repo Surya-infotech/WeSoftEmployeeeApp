@@ -87,7 +87,7 @@ const workspaceLoadingStyles = StyleSheet.create({
     marginTop: 24,
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#4CAF50',
+    color: '#6200EA',
     textAlign: 'center',
   },
   rootView: {

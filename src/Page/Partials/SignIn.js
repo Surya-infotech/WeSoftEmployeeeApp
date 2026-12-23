@@ -46,8 +46,8 @@ const DEMO_ACCOUNTS = [
         nationalNumber: '298761006',
         countryCode: 'AU',
         iconName: 'point-of-sale',
-        badgeBg: '#E8F5E9',
-        badgeColor: '#2E7D32',
+        badgeBg: '#EDE5FF',
+        badgeColor: '#6200EA',
     },
     {
         id: 'headchef',

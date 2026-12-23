@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
         marginTop: theme.spacing.xs,
     },
     membershipHighlightText: {
-        color: '#028802',
+        color: '#6200EA',
         fontWeight: '700',
     },
     afterMembershipText: {

@@ -492,7 +492,7 @@ const OrderBillDetails = ({ order, displayPaymentStatus, showLoyaltyBalance = tr
                         <View style={[styles.paymentSummaryCard, hasRefund && styles.paymentSummaryCardHasRefund]}>
                             <View style={styles.paymentSummaryHeader}>
                                 <View style={styles.paymentSummaryIconWrap}>
-                                    <MaterialIcons name="payments" size={16} color="#028802" />
+                                    <MaterialIcons name="payments" size={16} color="#6200EA" />
                                 </View>
                                 <Text style={styles.paymentSummaryTitle}>
                                     {getTranslation("paymentsummary")}
@@ -503,7 +503,7 @@ const OrderBillDetails = ({ order, displayPaymentStatus, showLoyaltyBalance = tr
                                 {gcPaid > 0 && (
                                     <View style={styles.paymentSummaryRow}>
                                         <View style={styles.paymentSummaryLabelRow}>
-                                            <MaterialIcons name="card-giftcard" size={15} color="#028802" />
+                                            <MaterialIcons name="card-giftcard" size={15} color="#6200EA" />
                                             <Text style={styles.paymentSummaryLabel}>{getTranslation("giftcardpaid")}</Text>
                                         </View>
                                         <Text style={styles.paymentSummaryDeductionValue}>
@@ -514,7 +514,7 @@ const OrderBillDetails = ({ order, displayPaymentStatus, showLoyaltyBalance = tr
                                 {walPaid > 0 && (
                                     <View style={styles.paymentSummaryRow}>
                                         <View style={styles.paymentSummaryLabelRow}>
-                                            <MaterialIcons name="account-balance-wallet" size={15} color="#028802" />
+                                            <MaterialIcons name="account-balance-wallet" size={15} color="#6200EA" />
                                             <Text style={styles.paymentSummaryLabel}>{getTranslation("walletpaid")}</Text>
                                         </View>
                                         <Text style={styles.paymentSummaryDeductionValue}>
@@ -732,12 +732,12 @@ const styles = StyleSheet.create({
     },
     discountRowLabel: {
         fontSize: 14,
-        color: "#028802",
+        color: "#6200EA",
         fontWeight: "700",
     },
     discountRowValue: {
         fontSize: 14,
-        color: "#028802",
+        color: "#6200EA",
         fontWeight: "800",
     },
     membershipBreakdownSubtext: {
@@ -1155,7 +1155,7 @@ const styles = StyleSheet.create({
     paymentSummaryDeductionValue: {
         fontSize: 13,
         fontWeight: "700",
-        color: "#028802",
+        color: "#6200EA",
     },
     paymentSummaryRemainingLabel: {
         fontSize: 13,

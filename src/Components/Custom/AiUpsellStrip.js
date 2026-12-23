@@ -138,9 +138,9 @@ const styles = StyleSheet.create({
     marginBottom: theme.spacing.sm,
     padding: theme.spacing.md,
     borderRadius: theme.borderRadius.lg,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EDE5FF',
     borderWidth: 1,
-    borderColor: '#BBF7D0',
+    borderColor: '#C8B6FF',
     ...theme.shadows.small,
   },
   headerRow: {
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
   headerText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#15803D',
+    color: '#4B00B5',
   },
   scrollRow: {
     gap: 8,
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     gap: 6,
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#86EFAC',
+    borderColor: '#C8B6FF',
     borderRadius: 999,
     paddingHorizontal: 11,
     paddingVertical: 6,
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
   chipPrice: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#15803D',
+    color: '#6200EA',
   },
 });
 
