@@ -2,7 +2,7 @@
   "expo": {
     "name": "WeSoft Crew: POS & Staff",
     "slug": "SavoryOpsEmployeeApp",
-    "version": "4.0.8",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/EmployeeLogo.png",
     "userInterfaceStyle": "light",

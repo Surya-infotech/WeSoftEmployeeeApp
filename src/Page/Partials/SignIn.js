@@ -220,7 +220,7 @@ const SignIn = () => {
             const os = Platform.OS === 'ios' ? 'iOS' : 'Android';
             return {
                 device: `${os} Device`,
-                browserdetails: 'WeSoft Employee App v3.1.8',
+                browserdetails: 'WeSoft Employee App v1.0.0',
             };
         }
     };
