@@ -1,5 +1,5 @@
 /**
- * Centralized Cart Billing & Tax Breakdown Calculator for SavoryOps EmployeeApp.
+ * Centralized Cart Billing & Tax Breakdown Calculator for WeSoft EmployeeApp.
  * Delegates shared billing math to `./billingCalculatorCore` with EmployeeApp hooks.
  */
 import { computeCoreCartBilling } from "./billingCalculatorCore";

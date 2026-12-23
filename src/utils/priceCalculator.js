@@ -1,5 +1,5 @@
 /**
- * Centralized Price & Tax Calculator for SavoryOps
+ * Centralized Price & Tax Calculator for WeSoft
  * Handles item price calculation considering:
  * - Base price (branch-level price override or item price)
  * - Tax Application Mode (apply_all, branch_level, ordertype_level, item_level)

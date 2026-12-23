@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "SavoryOps Crew: POS & Staff",
+    "name": "WeSoft Crew: POS & Staff",
     "slug": "SavoryOpsEmployeeApp",
     "version": "4.0.8",
     "orientation": "portrait",
@@ -57,13 +57,13 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow SavoryOps to access your camera to scan QR codes"
+          "cameraPermission": "Allow WeSoft to access your camera to scan QR codes"
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Allow SavoryOps to access your location to verify branch geofencing when clocking in"
+          "locationWhenInUsePermission": "Allow WeSoft to access your location to verify branch geofencing when clocking in"
         }
       ],
       "expo-sharing",
