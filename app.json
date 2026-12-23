@@ -28,7 +28,7 @@
       ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/EmployeeLogo.png",
-        "backgroundColor": "#FFFFFF"
+        "backgroundColor": "#6200EA"
       }
     },
     "web": {},
@@ -50,7 +50,7 @@
           "backgroundColor": "#FFFFFF",
           "dark": {
             "image": "./assets/EmployeeLogo.png",
-            "backgroundColor": "#000000"
+            "backgroundColor": "#100B29"
           }
         }
       ],
