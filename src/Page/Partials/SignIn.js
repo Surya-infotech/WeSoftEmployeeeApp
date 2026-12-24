@@ -818,7 +818,7 @@ const SignIn = () => {
 const styles = StyleSheet.create({
     safeArea: {
         flex: 1,
-        backgroundColor: '#FAFCF8',
+        backgroundColor: '#F5F6FA',
     },
     demoOtpIcon: {
         marginRight: 3,
@@ -848,7 +848,7 @@ const styles = StyleSheet.create({
         paddingVertical: 6,
         borderRadius: 20,
         borderWidth: 1,
-        borderColor: '#E6EAE4',
+        borderColor: '#E2E4EB',
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 1 },
         shadowOpacity: 0.05,
@@ -1332,7 +1332,7 @@ const styles = StyleSheet.create({
         marginTop: 4,
         paddingTop: 8,
         borderTopWidth: 1,
-        borderTopColor: '#F5F8F3',
+        borderTopColor: '#E2E4EB',
     },
     demoFootnoteText: {
         fontSize: 11,

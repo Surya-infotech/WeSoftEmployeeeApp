@@ -589,7 +589,7 @@ const StockCountScanScreen = () => {
         <LinearGradient
           colors={
             isHighlighted || isCounted
-              ? [theme.colors.accent, '#059669']
+              ? [theme.colors.gradientStart, theme.colors.gradientEnd]
               : [theme.colors.gradientStart, theme.colors.gradientEnd]
           }
           start={{ x: 0, y: 0 }}
@@ -694,7 +694,7 @@ const StockCountScanScreen = () => {
             <View style={styles.packChipRow}>
               {item.barcodes.map((b, idx) => (
                 <View key={b.code || `${item.ingredientid}-pack-${idx}`} style={styles.packChip}>
-                  <MaterialIcons name="layers" size={12} color="#059669" />
+                  <MaterialIcons name="layers" size={12} color="#6200EA" />
                   <Text style={styles.packChipText} numberOfLines={1}>
                     {b.label || b.unitSymbol || b.code} ({b.conversionFactor || 1}x)
                   </Text>
@@ -739,7 +739,7 @@ const StockCountScanScreen = () => {
                   });
                 }}
               >
-                <MaterialIcons name="add" size={15} color="#059669" />
+                <MaterialIcons name="add" size={15} color="#6200EA" />
                 <Text style={styles.quickPlusBtnText}>1 {item.baseunit}</Text>
               </TouchableOpacity>
             )}
@@ -1387,9 +1387,9 @@ const styles = StyleSheet.create({
     width: '68%',
     height: 110,
     borderWidth: 2,
-    borderColor: '#4ADE80',
+    borderColor: '#A78BFA',
     borderRadius: 12,
-    backgroundColor: 'rgba(74, 222, 128, 0.06)',
+    backgroundColor: 'rgba(98, 0, 234, 0.06)',
   },
   controlsHeader: {
     backgroundColor: '#FFFFFF',
@@ -1560,7 +1560,7 @@ const styles = StyleSheet.create({
   itemCardHighlighted: {
     borderColor: theme.colors.accent,
     borderWidth: 1.5,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EDE5FF',
   },
   itemCardTopAccent: {
     height: 4,
@@ -1702,9 +1702,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#EDE5FF',
     borderWidth: 1,
-    borderColor: '#A7F3D0',
+    borderColor: '#C8B6FF',
     borderRadius: 20,
     paddingHorizontal: 9,
     paddingVertical: 3,
@@ -1712,7 +1712,7 @@ const styles = StyleSheet.create({
   packChipText: {
     fontSize: 11.5,
     fontWeight: '600',
-    color: '#047857',
+    color: '#4B00B5',
   },
   itemFooterRow: {
     flexDirection: 'row',
@@ -1757,16 +1757,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 3,
     borderWidth: 1,
-    borderColor: '#A7F3D0',
+    borderColor: '#C8B6FF',
     borderRadius: 20,
     paddingHorizontal: 11,
     paddingVertical: 5,
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#EDE5FF',
   },
   quickPlusBtnText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#047857',
+    color: '#4B00B5',
   },
   emptyListContent: {
     flexGrow: 1,
@@ -1859,9 +1859,9 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   packBanner: {
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EDE5FF',
     borderWidth: 1,
-    borderColor: '#86EFAC',
+    borderColor: '#C8B6FF',
     borderRadius: 10,
     padding: 12,
     marginBottom: 12,
@@ -1870,7 +1870,7 @@ const styles = StyleSheet.create({
   packBannerTitle: {
     fontSize: 13.5,
     fontWeight: '700',
-    color: '#166534',
+    color: '#4B00B5',
   },
   quickTapRow: {
     flexDirection: 'row',
@@ -1911,7 +1911,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F8FAFC',
   },
   unitChipActive: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#EDE5FF',
     borderColor: theme.colors.accent,
   },
   unitChipText: {

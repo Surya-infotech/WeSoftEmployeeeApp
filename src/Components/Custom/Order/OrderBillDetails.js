@@ -587,7 +587,7 @@ const OrderBillDetails = ({ order, displayPaymentStatus, showLoyaltyBalance = tr
                                 <View style={styles.loyaltyRow}>
                                     <View style={styles.loyaltyLabelGroup}>
                                         <View style={[styles.loyaltyIconWrap, styles.loyaltyIconGreen]}>
-                                            <MaterialIcons name="stars" size={16} color="#15803D" />
+                                            <MaterialIcons name="stars" size={16} color="#6200EA" />
                                         </View>
                                         <Text style={styles.loyaltyEarnedLabel}>
                                             {getTranslation("loyaltypointsearned")}
@@ -1042,7 +1042,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#FEF3C7",
     },
     loyaltyIconGreen: {
-        backgroundColor: "#DCFCE7",
+        backgroundColor: "#EDE5FF",
     },
     loyaltyLabel: {
         flex: 1,
@@ -1054,7 +1054,7 @@ const styles = StyleSheet.create({
         flex: 1,
         fontSize: theme.fontSizes.sm,
         fontWeight: theme.fontWeights.bold,
-        color: "#166534",
+        color: "#4B00B5",
     },
     loyaltyRedeemedValue: {
         fontSize: theme.fontSizes.sm + 1,
@@ -1062,9 +1062,9 @@ const styles = StyleSheet.create({
         color: "#92400E",
     },
     loyaltyEarnedBadge: {
-        backgroundColor: "#DCFCE7",
+        backgroundColor: "#EDE5FF",
         borderWidth: 1,
-        borderColor: "#86EFAC",
+        borderColor: "#C8B6FF",
         borderRadius: 999,
         paddingHorizontal: 10,
         paddingVertical: 3,
@@ -1072,7 +1072,7 @@ const styles = StyleSheet.create({
     loyaltyEarnedBadgeText: {
         fontSize: theme.fontSizes.sm,
         fontWeight: theme.fontWeights.extrabold,
-        color: "#15803D",
+        color: "#4B00B5",
     },
     loyaltyBalanceRow: {
         paddingTop: 8,

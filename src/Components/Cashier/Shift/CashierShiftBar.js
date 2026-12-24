@@ -60,7 +60,7 @@ const CashierShiftBar = () => {
                         <MaterialIcons
                             name="point-of-sale"
                             size={16}
-                            color={isOpen ? '#10B981' : '#6B7280'}
+                            color={isOpen ? '#6200EA' : '#6B7280'}
                         />
                         <Text style={styles.stationText} numberOfLines={1}>
                             {selectedStation?.posstationname || getTranslation('posstation')}
@@ -135,7 +135,7 @@ const CashierShiftBar = () => {
                         <MaterialIcons
                             name="account-balance-wallet"
                             size={15}
-                            color={isOpen ? '#15803D' : '#9CA3AF'}
+                            color={isOpen ? '#6200EA' : '#9CA3AF'}
                         />
                         <Text style={[styles.drawerBalanceText, !isOpen && styles.textInactive]}>
                             {getTranslation('drawerbalance')}:{' '}
@@ -283,11 +283,11 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 6,
-        backgroundColor: '#10B981',
+        backgroundColor: '#6200EA',
         paddingVertical: 7,
         paddingHorizontal: 14,
         borderRadius: 8,
-        shadowColor: '#10B981',
+        shadowColor: '#4B00B5',
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.25,
         shadowRadius: 3,
@@ -323,9 +323,9 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 6,
-        backgroundColor: '#F0FDF4',
+        backgroundColor: '#EDE5FF',
         borderWidth: 1,
-        borderColor: '#BBF7D0',
+        borderColor: '#C8B6FF',
         paddingVertical: 6,
         paddingHorizontal: 12,
         borderRadius: 8,
@@ -333,11 +333,11 @@ const styles = StyleSheet.create({
     drawerBalanceText: {
         fontSize: 12,
         fontWeight: '600',
-        color: '#166534',
+        color: '#4B00B5',
     },
     drawerBalanceAmount: {
         fontWeight: '800',
-        color: '#15803D',
+        color: '#6200EA',
     },
     endShiftBtn: {
         flexDirection: 'row',

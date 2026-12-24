@@ -726,14 +726,14 @@ const styles = StyleSheet.create({
   appliedCode: {
     fontSize: theme.fontSizes.base,
     fontWeight: theme.fontWeights.extrabold,
-    color: '#166534',
+    color: '#4B00B5',
     letterSpacing: 0.4,
   },
   pausedTextDark: {
     color: '#92400E',
   },
   appliedBadge: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#EDE5FF',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
@@ -744,7 +744,7 @@ const styles = StyleSheet.create({
   appliedBadgeText: {
     fontSize: theme.fontSizes.xs,
     fontWeight: theme.fontWeights.bold,
-    color: '#15803D',
+    color: '#4B00B5',
   },
   pausedTag: {
     backgroundColor: '#FDE68A',
@@ -759,7 +759,7 @@ const styles = StyleSheet.create({
   },
   appliedSavings: {
     fontSize: theme.fontSizes.sm,
-    color: '#15803D',
+    color: '#6200EA',
     fontWeight: theme.fontWeights.semibold,
     marginTop: 2,
   },
@@ -874,10 +874,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   codeChip: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#EDE5FF',
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: '#22C55E',
+    borderColor: '#6200EA',
     borderRadius: 6,
     paddingHorizontal: 8,
     paddingVertical: 3,
@@ -885,7 +885,7 @@ const styles = StyleSheet.create({
   codeChipText: {
     fontSize: theme.fontSizes.sm,
     fontWeight: theme.fontWeights.extrabold,
-    color: '#166534',
+    color: '#4B00B5',
     letterSpacing: 0.5,
   },
   discountBadgeText: {

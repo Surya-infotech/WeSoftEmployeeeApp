@@ -322,7 +322,7 @@ const Cheflist = () => {
                             </Text>
                             {item.isAiRecommended && (
                                 <View style={styles.aiRecommendedPill}>
-                                    <MaterialIcons name="auto-awesome" size={11} color="#15803D" />
+                                    <MaterialIcons name="auto-awesome" size={11} color="#6200EA" />
                                     <Text style={styles.aiRecommendedText}>{getTranslation("leastbusy")}</Text>
                                 </View>
                             )}
@@ -495,7 +495,7 @@ const styles = StyleSheet.create({
     selectedEmployeeCard: {
         shadowOpacity: 0.3,
         elevation: 8,
-        shadowColor: '#4CAF50',
+        shadowColor: '#6200EA',
     },
     employeeInfo: {
         flex: 1,
@@ -539,9 +539,9 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 3,
-        backgroundColor: '#DCFCE7',
+        backgroundColor: '#EDE5FF',
         borderWidth: 1,
-        borderColor: '#86EFAC',
+        borderColor: '#C8B6FF',
         borderRadius: 999,
         paddingHorizontal: 7,
         paddingVertical: 2,
@@ -550,7 +550,7 @@ const styles = StyleSheet.create({
     aiRecommendedText: {
         fontSize: 10.5,
         fontWeight: '700',
-        color: '#15803D',
+        color: '#4B00B5',
     },
     employeeDetail: {
         fontSize: 13,

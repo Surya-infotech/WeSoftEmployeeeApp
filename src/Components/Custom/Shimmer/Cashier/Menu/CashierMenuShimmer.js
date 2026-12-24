@@ -127,7 +127,7 @@ const pills = StyleSheet.create({
 
 // —— Single item row ——
 const CashierMenuItemRowShimmer = () => (
-  <LinearGradient colors={['#FFFFFF', '#FBFDF9']} style={row.card} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}>
+  <LinearGradient colors={['#FFFFFF', '#FAF8FF']} style={row.card} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}>
     <View style={row.inner}>
       <ShimmerPlaceholder style={row.thumb} autoRun={true} visible={false} />
       <View style={row.middle}>

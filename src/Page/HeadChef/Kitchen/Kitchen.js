@@ -926,7 +926,7 @@ const Kitchen_HeadChef = () => {
                 {isDeal && bundleItems.length > 0 && (
                   <View style={styles.bundleIncludesSection}>
                     <View style={styles.bundleIncludesHeader}>
-                      <MaterialIcons name="restaurant" size={13} color="#15803D" />
+                      <MaterialIcons name="restaurant" size={13} color="#6200EA" />
                       <Text style={styles.bundleIncludesHeaderText}>
                         {(getTranslation("includeditems")).toUpperCase()}
                       </Text>
@@ -1855,9 +1855,9 @@ const styles = StyleSheet.create({
   },
   bundleIncludesSection: {
     marginTop: 8,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EDE5FF',
     borderWidth: 1,
-    borderColor: '#DCFCE7',
+    borderColor: '#C8B6FF',
     borderRadius: 8,
     padding: 8,
   },
@@ -1870,11 +1870,11 @@ const styles = StyleSheet.create({
   bundleIncludesHeaderText: {
     fontSize: 10.5,
     fontWeight: '700',
-    color: '#15803D',
+    color: '#4B00B5',
     letterSpacing: 0.5,
   },
   bundleCountPill: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 6,
     paddingVertical: 1,
     borderRadius: 10,
@@ -1883,7 +1883,7 @@ const styles = StyleSheet.create({
   bundleCountPillText: {
     fontSize: 10,
     fontWeight: '700',
-    color: '#16A34A',
+    color: '#6200EA',
   },
   bundleItemsFlow: {
     flexDirection: 'column',
@@ -1901,7 +1901,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   bundlePillQty: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#EDE5FF',
     paddingHorizontal: 5,
     paddingVertical: 1,
     borderRadius: 4,
@@ -1912,7 +1912,7 @@ const styles = StyleSheet.create({
   bundlePillQtyText: {
     fontSize: 10.5,
     fontWeight: '700',
-    color: '#16A34A',
+    color: '#4B00B5',
   },
   bundlePillUnlimited: {
     backgroundColor: '#F3E8FF',

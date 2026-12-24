@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
   },
   inputBoxLaser: {
     borderColor: theme.colors.accent,
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#EDE5FF',
   },
   input: {
     flex: 1,
@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
   },
   laserPillActive: {
     borderColor: theme.colors.accent,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#EDE5FF',
   },
   laserDot: {
     width: 7,
@@ -330,7 +330,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#94A3B8',
   },
   laserDotActive: {
-    backgroundColor: '#16A34A',
+    backgroundColor: '#6200EA',
   },
   laserPillText: {
     fontSize: 12,
@@ -338,7 +338,7 @@ const styles = StyleSheet.create({
     color: theme.colors.textTertiary,
   },
   laserPillTextActive: {
-    color: '#15803D',
+    color: '#4B00B5',
   },
   cameraBtn: {
     width: 38,

@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
     },
     stationItemSelected: {
         borderColor: theme.colors.primary,
-        backgroundColor: '#F0FDF4',
+        backgroundColor: '#EDE5FF',
     },
     stationInfo: {
         flexDirection: 'row',

@@ -1487,9 +1487,9 @@ const styles = StyleSheet.create({
     },
     itemBundleBox: {
         marginTop: theme.spacing.sm,
-        backgroundColor: '#F0FDF4',
+        backgroundColor: '#EDE5FF',
         borderWidth: 1,
-        borderColor: '#BBF7D0',
+        borderColor: '#C8B6FF',
         borderRadius: 9,
         padding: 10,
     },
@@ -1503,12 +1503,12 @@ const styles = StyleSheet.create({
         width: 7,
         height: 7,
         borderRadius: 3.5,
-        backgroundColor: '#16A34A',
+        backgroundColor: '#6200EA',
     },
     bundleBoxHeadingText: {
         fontSize: 11,
         fontWeight: '700',
-        color: '#111827',
+        color: '#100B29',
         textTransform: 'uppercase',
         letterSpacing: 0.5,
     },
@@ -1516,13 +1516,13 @@ const styles = StyleSheet.create({
         paddingHorizontal: 6,
         paddingVertical: 1,
         borderRadius: 10,
-        backgroundColor: '#DCFCE7',
+        backgroundColor: '#FFFFFF',
         marginLeft: 2,
     },
     bundleCountPillText: {
         fontSize: 10,
         fontWeight: '700',
-        color: '#16A34A',
+        color: '#6200EA',
     },
     bundleItemsFlow: {
         flexDirection: 'column',
@@ -1540,7 +1540,7 @@ const styles = StyleSheet.create({
         borderRadius: 6,
     },
     bundlePillQty: {
-        backgroundColor: '#DCFCE7',
+        backgroundColor: '#EDE5FF',
         paddingHorizontal: 6,
         paddingVertical: 1,
         borderRadius: 4,
@@ -1551,7 +1551,7 @@ const styles = StyleSheet.create({
     bundlePillQtyText: {
         fontSize: 11,
         fontWeight: '700',
-        color: '#16A34A',
+        color: '#4B00B5',
     },
     bundlePillUnlimited: {
         backgroundColor: '#F3E8FF',

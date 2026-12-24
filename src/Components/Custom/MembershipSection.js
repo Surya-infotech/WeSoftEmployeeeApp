@@ -329,7 +329,7 @@ const styles = StyleSheet.create({
   planTitle: {
     fontSize: 13.5,
     fontWeight: '800',
-    color: '#166534',
+    color: '#4B00B5',
   },
   badgePill: {
     backgroundColor: '#6200EA',
@@ -343,19 +343,19 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   codePill: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#EDE5FF',
     paddingHorizontal: 6,
     paddingVertical: 1.5,
     borderRadius: 6,
   },
   codeText: {
-    color: '#15803D',
+    color: '#4B00B5',
     fontSize: 11,
     fontWeight: '700',
   },
   savedText: {
     fontSize: 12,
-    color: '#15803D',
+    color: '#6200EA',
     fontWeight: '600',
   },
   removeBtn: {
@@ -377,7 +377,7 @@ const styles = StyleSheet.create({
   breakdownCard: {
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#DCFCE7',
+    borderColor: '#C8B6FF',
     borderRadius: 10,
     paddingHorizontal: 10,
     paddingVertical: 7,
@@ -410,9 +410,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#EDE5FF',
     borderWidth: 1,
-    borderColor: '#BBF7D0',
+    borderColor: '#C8B6FF',
     borderRadius: 8,
     paddingHorizontal: 9,
     paddingVertical: 6,

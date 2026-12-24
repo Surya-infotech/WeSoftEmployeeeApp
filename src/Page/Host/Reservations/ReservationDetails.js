@@ -664,8 +664,8 @@ const ReservationDetails = () => {
                             </View>
                         </View>
                         <View style={[styles.detailRow, styles.detailRowPaired]}>
-                            <LinearGradient colors={["#10B98120", "#10B98110"]} style={styles.detailIconContainer}>
-                                <MaterialIcons name="access-time" size={20} color="#10B981" />
+                            <LinearGradient colors={["#6200EA20", "#6200EA10"]} style={styles.detailIconContainer}>
+                                <MaterialIcons name="access-time" size={20} color="#6200EA" />
                             </LinearGradient>
                             <View style={styles.flexOne}>
                                 <Text style={styles.detailValue}>{reservation.reservationtime ?? "—"}</Text>

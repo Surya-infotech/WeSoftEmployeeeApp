@@ -493,7 +493,7 @@ const styles = StyleSheet.create({
         borderRadius: 14,
         borderWidth: 1,
         borderColor: theme.colors.primary,
-        backgroundColor: '#F0FDF4',
+        backgroundColor: '#EDE5FF',
     },
     movementBtnText: {
         fontSize: 12.5,

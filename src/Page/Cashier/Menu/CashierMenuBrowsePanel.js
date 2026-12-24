@@ -365,7 +365,7 @@ const CashierMenuBrowsePanel = ({
 
     return (
       <LinearGradient
-        colors={['#FFFFFF', '#FBFDF9', '#F5FAF6']}
+        colors={['#FFFFFF', '#FAF8FF', '#F5F6FA']}
         style={styles.rowGradient}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
@@ -1226,7 +1226,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: theme.colors.backgroundGray,
     borderWidth: StyleSheet.hairlineWidth,
-    // borderColor: 'rgba(111,154,97,0.14)',
     flexShrink: 0,
   },
   thumbTouchable: {
@@ -1243,7 +1242,7 @@ const styles = StyleSheet.create({
   },
   thumbPlaceholder: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: '#F4F9F5',
+    backgroundColor: '#EDE5FF',
     justifyContent: 'center',
     alignItems: 'center',
   },

@@ -942,7 +942,7 @@ const styles = StyleSheet.create({
         opacity: 0.8,
     },
     tableCardCurrent: {
-        backgroundColor: '#F8FCF7',
+        backgroundColor: '#EDE5FF',
         borderWidth: 2,
     },
     tableCardTopRow: {
