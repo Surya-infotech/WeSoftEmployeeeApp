@@ -567,7 +567,7 @@ const ReservationDetails = () => {
                     </View>
                     {Boolean(reservation?.membership && (reservation.membership.planname || reservation.membership.badgeText || reservation.membership.priorityReservation)) && (() => {
                         const vip = reservation.membership;
-                        const accentColor = vip.badgeColor || "#0d9488";
+                        const accentColor = vip.badgeColor || "#6200EA";
                         return (
                             <View
                                 style={[
@@ -688,8 +688,8 @@ const ReservationDetails = () => {
                             )}
                             {(reservation.tableno || (Array.isArray(reservation.assignedTables) && reservation.assignedTables.length > 0)) && (
                                 <View style={[styles.detailRow, styles.detailRowPaired]}>
-                                    <LinearGradient colors={["#4ECDC420", "#4ECDC410"]} style={styles.detailIconContainer}>
-                                        <MaterialIcons name="table-restaurant" size={20} color="#4ECDC4" />
+                                    <LinearGradient colors={["#6200EA20", "#6200EA10"]} style={styles.detailIconContainer}>
+                                        <MaterialIcons name="table-restaurant" size={20} color="#6200EA" />
                                     </LinearGradient>
                                     <View style={styles.flexOne}>
                                         <Text style={styles.detailValue}>
@@ -729,8 +729,8 @@ const ReservationDetails = () => {
 
                     {reservation.linkedOrderNo != null && (
                         <View style={styles.detailRow}>
-                            <LinearGradient colors={["#0D948820", "#0D948810"]} style={styles.detailIconContainer}>
-                                <MaterialIcons name="receipt-long" size={20} color="#0D9488" />
+                            <LinearGradient colors={["#6200EA20", "#6200EA10"]} style={styles.detailIconContainer}>
+                                <MaterialIcons name="receipt-long" size={20} color="#6200EA" />
                             </LinearGradient>
                             <View style={styles.flexOne}>
                                 <Text style={[styles.detailValue, styles.tealBoldText]}>

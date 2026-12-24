@@ -544,7 +544,7 @@ const OrderDetail = () => {
                     </View>
                     <View style={styles.sectionContainer}>
                         <LinearGradient
-                            colors={['#4ECDC420', '#4ECDC410']}
+                            colors={['#6200EA20', '#6200EA10']}
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 0 }}
                             style={styles.cardTopAccent}
@@ -565,10 +565,10 @@ const OrderDetail = () => {
                                         onPress={!isOrderCancelled && order.orderstatus !== 'Completed' ? handleAddTable : undefined}
                                     >
                                         <LinearGradient
-                                            colors={['#4ECDC420', '#4ECDC410']}
+                                            colors={['#6200EA20', '#6200EA10']}
                                             style={styles.tableDetailIconContainer}
                                         >
-                                            <MaterialIcons name="table-bar" size={20} color="#4ECDC4" />
+                                            <MaterialIcons name="table-bar" size={20} color="#6200EA" />
                                         </LinearGradient>
                                         <View style={styles.flexOne}>
                                             <Text style={styles.tableDetailArea}>{area.areaname}</Text>
@@ -2002,7 +2002,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: '#0D9488',
+        backgroundColor: '#6200EA',
         paddingVertical: 12,
         paddingHorizontal: 20,
         borderRadius: 10,

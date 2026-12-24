@@ -837,7 +837,7 @@ const OrderDetail_Cashier = () => {
                         <Text style={styles.sectionTitle}>{getTranslation("tabledetails")}</Text>
                         <View style={styles.sectionContainer}>
                             <LinearGradient
-                                colors={['#4ECDC420', '#4ECDC410']}
+                                colors={['#6200EA20', '#6200EA10']}
                                 start={{ x: 0, y: 0 }}
                                 end={{ x: 1, y: 0 }}
                                 style={styles.cardTopAccent}
@@ -855,10 +855,10 @@ const OrderDetail_Cashier = () => {
                                             ]}
                                         >
                                             <LinearGradient
-                                                colors={['#4ECDC420', '#4ECDC410']}
+                                                colors={['#6200EA20', '#6200EA10']}
                                                 style={styles.tableDetailIconContainer}
                                             >
-                                                <MaterialIcons name="table-bar" size={20} color="#4ECDC4" />
+                                                <MaterialIcons name="table-bar" size={20} color="#6200EA" />
                                             </LinearGradient>
                                             <View style={styles.flexOne}>
                                                 <Text style={styles.tableDetailArea}>{area.areaname || (getTranslation("area"))}</Text>
@@ -1237,7 +1237,7 @@ const OrderDetail_Cashier = () => {
                                         <MaterialIcons
                                             name="qr-code-2"
                                             size={20}
-                                            color={paymentMethod === PAYMENT_QR ? '#FFFFFF' : '#0D9488'}
+                                            color={paymentMethod === PAYMENT_QR ? '#FFFFFF' : '#6200EA'}
                                         />
                                         <Text
                                             style={[
@@ -2333,8 +2333,8 @@ const styles = StyleSheet.create({
         fontWeight: theme.fontWeights.bold,
     },
     payByQrTabSelected: {
-        borderColor: '#0D9488',
-        backgroundColor: '#0D9488',
+        borderColor: '#6200EA',
+        backgroundColor: '#6200EA',
     },
     payByQrTabTextSelected: {
         color: '#FFFFFF',
@@ -2351,7 +2351,7 @@ const styles = StyleSheet.create({
         ...theme.shadows.medium,
     },
     payByQrConfirmButton: {
-        backgroundColor: '#0D9488',
+        backgroundColor: '#6200EA',
     },
     paymentConfirmButtonDisabled: {
         opacity: 0.55,

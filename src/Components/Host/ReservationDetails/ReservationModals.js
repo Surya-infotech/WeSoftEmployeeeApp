@@ -588,7 +588,7 @@ const ReservationModals = ({
                 {refundModalVisible && <BlurView intensity={90} style={StyleSheet.absoluteFill} />}
                 <View style={styles.rejectModalView}>
                     <View style={[styles.rejectIconCircle, styles.amberIconCircle]}>
-                        <MaterialIcons name="currency-exchange" size={36} color="#0D9488" />
+                        <MaterialIcons name="currency-exchange" size={36} color="#6200EA" />
                     </View>
                     <Text style={styles.occupiedTitle}>{getTranslation("goodwillrefundmanagerpin")}</Text>
                     <CustomInput

@@ -536,8 +536,8 @@ export const getCategoryInfo = (type) => {
             };
         case 'shift':
             return {
-                color: '#0D9488',
-                bgColor: '#F0FDFA',
+                color: '#6200EA',
+                bgColor: '#EDE5FF',
                 labelKey: 'myschedule',
                 icon: 'schedule',
             };

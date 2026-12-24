@@ -969,8 +969,8 @@ const styles = StyleSheet.create({
         paddingVertical: theme.spacing.sm + 4,
         borderRadius: theme.borderRadius.lg,
         borderWidth: 1,
-        borderColor: "#99F6E4",
-        backgroundColor: "#F0FDFA",
+        borderColor: "#C8B6FF",
+        backgroundColor: "#EDE5FF",
         gap: 6,
     },
     depositRow: {
@@ -981,14 +981,14 @@ const styles = StyleSheet.create({
     depositLabel: {
         fontSize: theme.fontSizes.sm,
         fontWeight: theme.fontWeights.semibold,
-        color: "#0F766E",
+        color: "#4B00B5",
         flex: 1,
         marginRight: 8,
     },
     depositValue: {
         fontSize: theme.fontSizes.sm + 1,
         fontWeight: theme.fontWeights.bold,
-        color: "#0F766E",
+        color: "#4B00B5",
     },
     balanceRow: {
         flexDirection: "row",
@@ -996,7 +996,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
         paddingTop: 6,
         borderTopWidth: 1,
-        borderTopColor: "#99F6E4",
+        borderTopColor: "#C8B6FF",
     },
     balanceLabel: {
         fontSize: theme.fontSizes.base,

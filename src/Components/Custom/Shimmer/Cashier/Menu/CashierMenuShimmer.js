@@ -148,7 +148,7 @@ const row = StyleSheet.create({
     borderRadius: theme.borderRadius.md,
     marginBottom: theme.spacing.xs + 2,
     borderWidth: 1,
-    borderColor: 'rgba(111,154,97,0.12)',
+    borderColor: 'rgba(98, 0, 234, 0.12)',
     overflow: 'hidden',
     ...theme.shadows.small,
     shadowOpacity: 0.05,

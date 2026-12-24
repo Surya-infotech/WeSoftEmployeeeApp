@@ -312,7 +312,7 @@ const ItemDetails = () => {
                 <View style={styles.contentContainer}>
                     <View style={styles.detailsCard}>
                         <LinearGradient
-                            colors={['#28a745', '#20c997']}
+                            colors={['#6200EA', '#A78BFA']}
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 0 }}
                             style={styles.cardAccentBar}
@@ -355,7 +355,7 @@ const ItemDetails = () => {
                     {itemDetails.addons && itemDetails.addons.length > 0 && (
                         <View style={styles.addonsSection}>
                             <LinearGradient
-                                colors={['#28a745', '#20c997']}
+                                colors={['#6200EA', '#A78BFA']}
                                 start={{ x: 0, y: 0 }}
                                 end={{ x: 1, y: 0 }}
                                 style={styles.cardAccentBar}
@@ -400,7 +400,7 @@ const ItemDetails = () => {
                                                 <MaterialIcons
                                                     name={selectedAddons[addonId] ? "check-circle" : "add-circle-outline"}
                                                     size={24}
-                                                    color={selectedAddons[addonId] ? "#28a745" : "#ddd"}
+                                                    color={selectedAddons[addonId] ? "#6200EA" : "#ddd"}
                                                 />
                                             </TouchableOpacity>
                                         );
@@ -419,7 +419,7 @@ const ItemDetails = () => {
                     activeOpacity={0.8}
                 >
                     <LinearGradient
-                        colors={['#28a745', '#20883a']}
+                        colors={['#6200EA', '#4B00B5']}
                         style={styles.addButtonGradient}
                         start={{ x: 0, y: 0 }}
                         end={{ x: 1, y: 0 }}
@@ -575,7 +575,7 @@ const styles = StyleSheet.create({
         width: 32,
         height: 32,
         borderRadius: 8,
-        backgroundColor: '#28a745',
+        backgroundColor: '#6200EA',
         justifyContent: 'center',
         alignItems: 'center',
     },
@@ -600,7 +600,7 @@ const styles = StyleSheet.create({
         padding: 12,
         borderRadius: 10,
         borderLeftWidth: 3,
-        borderLeftColor: '#28a745',
+        borderLeftColor: '#6200EA',
     },
     addonsSection: {
         backgroundColor: '#fff',
@@ -630,10 +630,10 @@ const styles = StyleSheet.create({
         width: 44,
         height: 44,
         borderRadius: 12,
-        backgroundColor: '#28a745',
+        backgroundColor: '#6200EA',
         justifyContent: 'center',
         alignItems: 'center',
-        shadowColor: '#28a745',
+        shadowColor: '#6200EA',
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.3,
         shadowRadius: 4,
@@ -686,7 +686,7 @@ const styles = StyleSheet.create({
     },
     addonPrice: {
         fontSize: 13,
-        color: '#28a745',
+        color: '#6200EA',
         fontWeight: '800',
     },
     bottomButtonWrapper: {
@@ -708,7 +708,7 @@ const styles = StyleSheet.create({
     addButton: {
         borderRadius: 16,
         overflow: 'hidden',
-        shadowColor: '#28a745',
+        shadowColor: '#6200EA',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
         shadowRadius: 8,

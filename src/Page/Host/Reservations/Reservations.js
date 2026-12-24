@@ -227,7 +227,7 @@ const Reservations_Host = () => {
                                             <View
                                                 style={[
                                                     styles.membershipBadge,
-                                                    { backgroundColor: item.membership.badgeColor || '#0d9488' },
+                                                    { backgroundColor: item.membership.badgeColor || '#6200EA' },
                                                 ]}
                                             >
                                                 <Text style={styles.membershipBadgeText}>

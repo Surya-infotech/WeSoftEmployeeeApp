@@ -674,7 +674,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
     fontSize: theme.fontSizes.xs,
     fontWeight: theme.fontWeights.semibold,
-    color: '#0F766E',
+    color: '#4B00B5',
   },
   blockedNoteText: {
     marginTop: 6,
@@ -894,7 +894,7 @@ const styles = StyleSheet.create({
     color: theme.colors.primary,
   },
   membersOnlyChip: {
-    backgroundColor: '#CCFBF1',
+    backgroundColor: '#EDE5FF',
     paddingHorizontal: 7,
     paddingVertical: 2,
     borderRadius: 6,
@@ -902,7 +902,7 @@ const styles = StyleSheet.create({
   membersOnlyChipText: {
     fontSize: theme.fontSizes.xs,
     fontWeight: theme.fontWeights.bold,
-    color: '#0F766E',
+    color: '#4B00B5',
   },
   offerApplyBtn: {
     backgroundColor: theme.colors.primary,

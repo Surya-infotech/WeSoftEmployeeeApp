@@ -48,7 +48,7 @@ const GuestInsightStrip = ({
           <View
             style={[
               styles.memberBadge,
-              { backgroundColor: guestSummary.activeMembershipBadge.badgeColor || '#0D9488' },
+              { backgroundColor: guestSummary.activeMembershipBadge.badgeColor || '#6200EA' },
             ]}
           >
             <Text style={styles.memberBadgeText}>
@@ -121,9 +121,9 @@ const styles = StyleSheet.create({
     marginTop: 10,
     padding: 11,
     borderRadius: 10,
-    backgroundColor: '#F0FDFA',
+    backgroundColor: '#EDE5FF',
     borderWidth: 1,
-    borderColor: '#99F6E4',
+    borderColor: '#C8B6FF',
     gap: 6,
   },
   topRow: {
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
   notesSection: {
     paddingTop: 6,
     borderTopWidth: 1,
-    borderTopColor: '#CCFBF1',
+    borderTopColor: '#C8B6FF',
     gap: 5,
   },
   dietaryWrap: {
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
   noteText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#0F766E',
+    color: '#4B00B5',
     lineHeight: 17,
   },
 });

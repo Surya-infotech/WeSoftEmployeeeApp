@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
         marginRight: 14,
     },
     greenIconContainer: {
-        backgroundColor: '#4CAF5015',
+        backgroundColor: '#EDE5FF',
     },
     redIconContainer: {
         backgroundColor: '#FEE2E2',

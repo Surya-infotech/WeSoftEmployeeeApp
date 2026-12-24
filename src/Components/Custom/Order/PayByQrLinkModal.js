@@ -155,7 +155,7 @@ const PayByQrLinkModal = ({
                     <View style={styles.header}>
                         <View style={styles.titleRow}>
                             <View style={styles.titleIconCircle}>
-                                <MaterialIcons name="qr-code-2" size={20} color="#0D9488" />
+                                <MaterialIcons name="qr-code-2" size={20} color="#6200EA" />
                             </View>
                             <Text style={styles.title}>{getTranslation("paybyqrlink")}</Text>
                         </View>
@@ -183,7 +183,7 @@ const PayByQrLinkModal = ({
 
                     {loading ? (
                         <View style={styles.centerBox}>
-                            <ActivityIndicator size="large" color="#0D9488" />
+                            <ActivityIndicator size="large" color="#6200EA" />
                         </View>
                     ) : error ? (
                         <View style={styles.centerBox}>
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
         width: 38,
         height: 38,
         borderRadius: 19,
-        backgroundColor: "#F0FDFA",
+        backgroundColor: "#EDE5FF",
         alignItems: "center",
         justifyContent: "center",
     },
@@ -289,8 +289,8 @@ const styles = StyleSheet.create({
         borderColor: "#CBD5E1",
     },
     providerChipActive: {
-        borderColor: "#0D9488",
-        backgroundColor: "#0D94881A",
+        borderColor: "#6200EA",
+        backgroundColor: "#EDE5FF",
     },
     providerChipText: {
         fontSize: 12,
@@ -298,7 +298,7 @@ const styles = StyleSheet.create({
         color: theme.colors.textDark,
     },
     providerChipTextActive: {
-        color: "#0F766E",
+        color: "#4B00B5",
         fontWeight: theme.fontWeights.bold,
     },
     centerBox: {

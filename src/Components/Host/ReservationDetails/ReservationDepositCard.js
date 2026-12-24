@@ -38,7 +38,7 @@ const ReservationDepositCard = ({
         <View style={styles.card}>
             <View style={[styles.cardTitleRow, styles.depositCardTitleRow]}>
                 <View style={styles.depositTitleLeft}>
-                    <MaterialIcons name="payments" size={22} color="#0D9488" />
+                    <MaterialIcons name="payments" size={22} color="#6200EA" />
                     <Text style={styles.cardTitle}>{getTranslation("bookingdeposit")}</Text>
                 </View>
                 <View style={[styles.depositBadge, { backgroundColor: badge.bg }]}>

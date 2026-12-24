@@ -34,7 +34,7 @@ const DynamicChartContainer = ({
   hideRules = true,
   yAxisColor = 'transparent',
   xAxisColor = 'transparent',
-  gradientColor = '#4ECDC4',
+  gradientColor = '#A78BFA',
   rulesColor = '#EDE5FF',
   yAxisTextStyle = { color: '#6200EA', fontSize: 10, fontWeight: 'bold' },
   xAxisLabelTextStyle = { color: '#6200EA', fontSize: 10, fontWeight: 'bold' },
@@ -55,8 +55,8 @@ const DynamicChartContainer = ({
   yAxisLabelPrefix = '',
   formatYLabel = (value) => Math.round(value).toString(),
   showValuesAsTopLabel = true,
-  topLabelTextStyle = { color: '#2E7D32', fontSize: 10 },
-  dataPointLabelTextStyle = { color: '#2E7D32', fontSize: 9 },
+  topLabelTextStyle = { color: '#6200EA', fontSize: 10 },
+  dataPointLabelTextStyle = { color: '#6200EA', fontSize: 9 },
   dataPointLabelWidth = 30,
   dataPointLabelShiftY = -20,
   dataPointLabelShiftX = 0,
@@ -109,13 +109,13 @@ const DynamicChartContainer = ({
             iconStyle={[styles.iconStyle, iconStyle]}
             containerStyle={[styles.dropdownListContainer, dropdownListContainerStyle]}
             itemTextStyle={[styles.itemTextStyle, itemTextStyle]}
-            activeColor="#E8F5E9"
+            activeColor="#EDE5FF"
             itemContainerStyle={[styles.itemContainerStyle, itemContainerStyle]}
             renderRightIcon={() => (
               <Icon
                 name={isDropdownOpen ? "keyboard-arrow-up" : "keyboard-arrow-down"}
                 size={20}
-                color="#2E7D32"
+                color="#6200EA"
               />
             )}
             onFocus={() => setIsDropdownOpen(true)}
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
   chartTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#2E7D32',
+    color: '#6200EA',
     textAlign: 'left',
   },
   chartHeader: {
@@ -241,13 +241,13 @@ const styles = StyleSheet.create({
   },
   selectedTextStyle: {
     fontSize: 14,
-    color: '#2E7D32',
+    color: '#6200EA',
     fontWeight: '500',
   },
   iconStyle: {
     width: 20,
     height: 20,
-    tintColor: '#2E7D32',
+    tintColor: '#6200EA',
   },
   dropdownListContainer: {
     backgroundColor: 'white',
@@ -261,7 +261,7 @@ const styles = StyleSheet.create({
   },
   itemTextStyle: {
     fontSize: 14,
-    color: '#2E7D32',
+    color: '#6200EA',
     paddingVertical: 8,
   },
   itemContainerStyle: {
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
   },
   renderItemText: {
     fontSize: 14,
-    color: '#2E7D32',
+    color: '#6200EA',
     fontWeight: '500',
   },
 });

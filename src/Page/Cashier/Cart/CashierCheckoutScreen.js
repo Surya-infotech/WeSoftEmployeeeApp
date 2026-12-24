@@ -905,7 +905,7 @@ const CashierCheckoutScreen = () => {
                 <MaterialIcons
                   name="qr-code-2"
                   size={22}
-                  color={paymentMethod === PAYMENT_ONLINE ? '#FFFFFF' : '#0D9488'}
+                  color={paymentMethod === PAYMENT_ONLINE ? '#FFFFFF' : '#6200EA'}
                 />
                 <Text
                   style={[
@@ -1122,7 +1122,7 @@ const styles = StyleSheet.create({
     minHeight: 80,
   },
   payByQrMethodOptionText: {
-    color: '#0D9488',
+    color: '#6200EA',
   },
   orderTypeBadge: {
     flexDirection: 'row',
@@ -1144,7 +1144,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     backgroundColor: '#FFFFFF',
     borderWidth: 1.5,
-    borderColor: '#D4E6CF',
+    borderColor: '#C8B6FF',
     borderRadius: theme.borderRadius.lg,
     padding: theme.spacing.md,
     marginBottom: theme.spacing.lg,
@@ -1164,7 +1164,7 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: '#EEF6EC',
+    backgroundColor: '#EDE5FF',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -1299,8 +1299,8 @@ const styles = StyleSheet.create({
     color: theme.colors.primary,
   },
   payByQrMethodOptionSelected: {
-    borderColor: '#0D9488',
-    backgroundColor: '#0D9488',
+    borderColor: '#6200EA',
+    backgroundColor: '#6200EA',
   },
   payByQrMethodOptionTextSelected: {
     color: '#FFFFFF',
@@ -1320,7 +1320,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.success,
   },
   payByQrCreateButton: {
-    backgroundColor: '#0D9488',
+    backgroundColor: '#6200EA',
   },
   createButtonBlocked: {
     backgroundColor: '#EF4444',

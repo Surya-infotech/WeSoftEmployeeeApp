@@ -388,7 +388,7 @@ const Cheflist = () => {
                             </View>
                         </ScrollView>
                         <View style={styles.buttonContainer}>
-                            <LinearGradient colors={['#28a745', '#20c997']} style={styles.assignButton}  >
+                            <LinearGradient colors={['#6200EA', '#4B00B5']} style={styles.assignButton}  >
                                 <TouchableOpacity
                                     style={styles.buttonInner}
                                     onPress={selectedEmployeeId ? handleAssign : handleSelfAssign}
@@ -406,7 +406,7 @@ const Cheflist = () => {
                         <View style={styles.centered}>
                             <Icon name="users" size={60} color="#ccc" style={styles.noDataIcon} />
                             <Text style={styles.noDataText}>{getTranslation("noemployeefoundinyourbranch")}</Text>
-                            <LinearGradient colors={['#28a745', '#20c997']} style={styles.assignButton}  >
+                            <LinearGradient colors={['#6200EA', '#4B00B5']} style={styles.assignButton}  >
                                 <TouchableOpacity style={styles.buttonInner} onPress={handleSelfAssign} disabled={assigning}  >
                                     <Text style={styles.buttonText}>{getTranslation("selfassign")}</Text>
                                 </TouchableOpacity>
@@ -564,7 +564,7 @@ const styles = StyleSheet.create({
         borderColor: '#FFFFFF',
     },
     selectedEmployeeDetail: {
-        color: '#E8F5E8',
+        color: '#EDE5FF',
     },
     radioButtonContainer: {
         padding: 6,
@@ -575,7 +575,7 @@ const styles = StyleSheet.create({
         width: 18,
         borderRadius: 9,
         borderWidth: 2,
-        borderColor: '#4CAF50',
+        borderColor: '#6200EA',
         alignItems: 'center',
         justifyContent: 'center',
     },
@@ -598,7 +598,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginTop: 10,
         overflow: 'hidden',
-        shadowColor: '#28a745',
+        shadowColor: '#6200EA',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
         shadowRadius: 8,
@@ -621,7 +621,7 @@ const styles = StyleSheet.create({
         padding: 15,
         borderRadius: 12,
         marginBottom: 10,
-        shadowColor: '#4CAF50',
+        shadowColor: '#6200EA',
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.2,
         shadowRadius: 4,
@@ -630,7 +630,7 @@ const styles = StyleSheet.create({
     assignmentDetailsText: {
         fontSize: 16,
         fontWeight: '500',
-        color: '#2e7d32',
+        color: '#4B00B5',
         textAlign: 'center',
     },
 });
