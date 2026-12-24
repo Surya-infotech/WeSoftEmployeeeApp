@@ -1317,7 +1317,7 @@ const styles = StyleSheet.create({
     gap: theme.spacing.xs,
     paddingVertical: theme.spacing.md,
     borderRadius: theme.borderRadius.lg,
-    backgroundColor: theme.colors.success,
+    backgroundColor: theme.colors.primary,
   },
   payByQrCreateButton: {
     backgroundColor: '#6200EA',

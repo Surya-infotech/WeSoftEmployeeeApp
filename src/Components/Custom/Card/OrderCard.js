@@ -134,7 +134,7 @@ const OrderCard = ({ item, onPress, customStyles = {}, showPaymentStatus = true,
 
                     {showDate && (
                         <View style={styles.dateContainer}>
-                            <MaterialIcons name="event" size={16} color={theme.colors.success} />
+                            <MaterialIcons name="event" size={16} color={theme.colors.primary} />
                             <Text style={styles.dateText}>{formatOrderDate(item.createdAt)}</Text>
                         </View>
                     )}
@@ -149,7 +149,7 @@ const OrderCard = ({ item, onPress, customStyles = {}, showPaymentStatus = true,
                         end={{ x: 1, y: 1 }}
                         style={styles.totalSection}
                     >
-                        <MaterialIcons name="account-balance-wallet" size={20} color={theme.colors.success || theme.colors.primary} />
+                        <MaterialIcons name="account-balance-wallet" size={20} color={theme.colors.primary} />
                         <Text style={styles.totalAmount}>
                             {formatPrice(item.totalprice, item.currencysymbol, item.currencyposition, item.thousandseparator, item.decimalseparator, item.decimal)}
                         </Text>
@@ -308,14 +308,14 @@ const styles = StyleSheet.create({
         padding: 12,
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: (theme.colors.success || theme.colors.primary) + '30',
+        borderColor: theme.colors.primary + '30',
         gap: 8,
     },
     totalAmount: {
         flex: 1,
         fontSize: 18,
         fontWeight: '800',
-        color: theme.colors.success || theme.colors.primary,
+        color: theme.colors.primary,
         letterSpacing: -0.5,
         textAlign: 'right',
     },

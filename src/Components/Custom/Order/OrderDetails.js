@@ -406,7 +406,7 @@ const OrderDetail = () => {
             ),
             headerRight: () => (
                 <TouchableOpacity onPress={handlePresentModalPress} style={styles.headerhistoryIconButton}>
-                    <MaterialIcons name="history" size={26} color="green" />
+                    <MaterialIcons name="history" size={26} color="#6200EA" />
                 </TouchableOpacity>
             ),
         });
@@ -656,7 +656,7 @@ const OrderDetail = () => {
                                                         onPress={() => handlePresentKotStatusModalPress(sortKotStatusLogs(kot.kotstatusLogs), kot.kotNo)}
                                                         style={styles.historyIconButton}
                                                     >
-                                                        <MaterialIcons name="history" size={26} color="green" />
+                                                        <MaterialIcons name="history" size={26} color="#6200EA" />
                                                     </TouchableOpacity>
                                                 )}
                                             </View>
@@ -784,7 +784,7 @@ const OrderDetail = () => {
                                                                             onPress={() => handlePresentItemStatusModalPress(sortItemStatusLogs(item.itemstatusLogs), item.itemname)}
                                                                             style={styles.itemHistoryIconButton}
                                                                         >
-                                                                            <MaterialIcons name="history" size={26} color="green" />
+                                                                            <MaterialIcons name="history" size={26} color="#6200EA" />
                                                                         </TouchableOpacity>
                                                                     )}
                                                                 </View>
@@ -1363,7 +1363,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 5,
     },
     inlineAddMoreButton: {
-        backgroundColor: theme.colors.success,
+        backgroundColor: theme.colors.primary,
         width: 32,
         height: 32,
         borderRadius: theme.borderRadius.md,
@@ -1660,7 +1660,7 @@ const styles = StyleSheet.create({
     productPrice: {
         fontSize: theme.fontSizes.lg,
         fontWeight: theme.fontWeights.extrabold,
-        color: theme.colors.success,
+        color: theme.colors.primary,
     },
     cancelledProductPrice: {
         color: theme.colors.textLight,
@@ -1810,7 +1810,7 @@ const styles = StyleSheet.create({
     },
     addonPrice: {
         fontSize: theme.fontSizes.sm + 1,
-        color: theme.colors.success,
+        color: theme.colors.primary,
         fontWeight: theme.fontWeights.semibold,
     },
     specialInstructionsContainer: {
@@ -1985,7 +1985,7 @@ const styles = StyleSheet.create({
     closeOrderButton: {
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: 'green',
+        backgroundColor: '#6200EA',
         paddingVertical: 10,
         paddingHorizontal: 20,
         borderRadius: 8,

@@ -282,7 +282,7 @@ const styles = StyleSheet.create({
     },
     activeTabButton: {
         backgroundColor: theme.colors.card,
-        shadowColor: theme.colors.success,
+        shadowColor: theme.colors.primary,
         shadowOffset: {
             width: 0,
             height: 2,
@@ -298,7 +298,7 @@ const styles = StyleSheet.create({
         letterSpacing: 0.3,
     },
     activeTabLabel: {
-        color: theme.colors.success,
+        color: theme.colors.primary,
         fontWeight: theme.fontWeights.bold,
     },
     contentContainer: {

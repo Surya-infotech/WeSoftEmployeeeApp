@@ -97,7 +97,7 @@ const workspaceLoadingStyles = StyleSheet.create({
     position: 'absolute',
     right: -10,
     top: -8,
-    backgroundColor: 'green',
+    backgroundColor: '#6200EA',
     borderRadius: 10,
     width: 18,
     height: 18,
@@ -350,7 +350,7 @@ const BottomTabNavigator = () => {
 
   return (
     <Tab.Navigator
-      screenOptions={{ tabBarActiveTintColor: "green" }}
+      screenOptions={{ tabBarActiveTintColor: "#6200EA" }}
       screenListeners={{
         focus: () => {
           updateCartCount();

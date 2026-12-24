@@ -331,7 +331,7 @@ const BillSection = ({
                                 ? ['#EF4444', '#DC2626']
                                 : (disabled || buttonDisabled)
                                     ? ['#9CA3AF', '#6B7280']
-                                    : [theme.colors.success, theme.colors.accentDark]
+                                    : [theme.colors.primary, theme.colors.primaryDark]
                         }
                         start={{ x: 0, y: 0 }}
                         end={{ x: 1, y: 0 }}

@@ -354,11 +354,11 @@ const styles = StyleSheet.create({
         marginHorizontal: theme.spacing.base,
         marginBottom: theme.spacing.base,
         borderRadius: theme.borderRadius.lg,
-        backgroundColor: theme.colors.success + '10',
+        backgroundColor: theme.colors.primary + '10',
         paddingHorizontal: theme.spacing.sm + 1,
         paddingVertical: theme.spacing.sm + 1,
         borderWidth: 2,
-        borderColor: theme.colors.success + '40',
+        borderColor: theme.colors.primary + '40',
     },
     totalLabelContainer: {
         flexDirection: 'row',

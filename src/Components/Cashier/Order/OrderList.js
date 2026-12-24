@@ -163,7 +163,7 @@ const OrderList_Cashier = () => {
                             colors={[theme.colors.gradientStart ? theme.colors.gradientStart + '20' : theme.colors.primary + '20', theme.colors.gradientEnd ? theme.colors.gradientEnd + '15' : theme.colors.primary + '15']}
                             style={styles.emptyIconGradient}
                         >
-                            <MaterialIcons name="receipt-long" size={60} color={theme.colors.success || 'green'} style={styles.emptyIcon} />
+                            <MaterialIcons name="receipt-long" size={60} color={theme.colors.primary} style={styles.emptyIcon} />
                         </LinearGradient>
                     </View>
                     <Text style={styles.noOrdersText}>

@@ -148,7 +148,7 @@ const CartItem = ({ item, onIncreaseQuantity, onDecreaseQuantity, onEditWeight, 
                                 onPress={() => onIncreaseQuantity && onIncreaseQuantity(item.cartItemId || item.itemId)}
                                 style={styles.quantityButtonContainer}
                             >
-                                <MaterialIcons name="add" size={18} color={theme.colors.success} />
+                                <MaterialIcons name="add" size={18} color={theme.colors.primary} />
                             </TouchableOpacity>
                         </View>
                     )}

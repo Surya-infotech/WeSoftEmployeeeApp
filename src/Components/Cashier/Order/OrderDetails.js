@@ -452,7 +452,7 @@ const OrderDetail_Cashier = () => {
             ),
             headerRight: order ? () => (
                 <TouchableOpacity onPress={handlePresentModalPress} style={styles.historyIconButton}>
-                    <MaterialIcons name="history" size={26} color="green" />
+                    <MaterialIcons name="history" size={26} color="#6200EA" />
                 </TouchableOpacity>
             ) : null,
         });
@@ -974,7 +974,7 @@ const OrderDetail_Cashier = () => {
                                                                 onPress={() => handlePresentItemStatusModalPress(sortItemStatusLogs(item.itemstatusLogs), item.itemname)}
                                                                 style={styles.itemHistoryIconButton}
                                                             >
-                                                                <MaterialIcons name="history" size={26} color="green" />
+                                                                <MaterialIcons name="history" size={26} color="#6200EA" />
                                                             </TouchableOpacity>
                                                         )}
                                                     </View>
@@ -1861,7 +1861,7 @@ const styles = StyleSheet.create({
     productPrice: {
         fontSize: theme.fontSizes.lg,
         fontWeight: theme.fontWeights.extrabold,
-        color: theme.colors.success,
+        color: theme.colors.primary,
     },
     cancelledProductPrice: {
         color: theme.colors.textLight,
@@ -1917,7 +1917,7 @@ const styles = StyleSheet.create({
     },
     addonPrice: {
         fontSize: theme.fontSizes.sm + 1,
-        color: theme.colors.success,
+        color: theme.colors.primary,
         fontWeight: theme.fontWeights.semibold,
     },
     specialInstructionsContainer: {
@@ -2150,7 +2150,7 @@ const styles = StyleSheet.create({
     closeOrderButton: {
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: 'green',
+        backgroundColor: '#6200EA',
         paddingVertical: 10,
         paddingHorizontal: 20,
         borderRadius: 8,

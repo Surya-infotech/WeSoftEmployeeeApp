@@ -815,14 +815,14 @@ const Kitchen_HeadChef = () => {
         <View>
           <View style={styles.infoRow}>
             <View style={styles.infoItem}>
-              <MaterialIcons name="receipt" size={18} color="green" style={styles.iconStyle} />
+              <MaterialIcons name="receipt" size={18} color="#6200EA" style={styles.iconStyle} />
               <View style={styles.infoContent}>
                 <Text style={styles.infoValue}>#{kot.orderNo}</Text>
               </View>
             </View>
             {kot.employeeName && (
               <View style={styles.infoItem}>
-                <MaterialIcons name="person" size={18} color="green" style={styles.iconStyle} />
+                <MaterialIcons name="person" size={18} color="#6200EA" style={styles.iconStyle} />
                 <View style={styles.infoContent}>
                   <Text style={styles.infoValue}>{kot.employeeName}</Text>
                 </View>
@@ -833,7 +833,7 @@ const Kitchen_HeadChef = () => {
           {hasKotTableDetails(kot) && (
             <View style={styles.infoRow}>
               <View style={styles.infoItem}>
-                <MaterialIcons name="table-bar" size={18} color="green" style={styles.iconStyle} />
+                <MaterialIcons name="table-bar" size={18} color="#6200EA" style={styles.iconStyle} />
                 <View style={styles.infoContent}>
                   {kot.areaTableList && kot.areaTableList.length > 0 ? (
                     kot.areaTableList
@@ -861,7 +861,7 @@ const Kitchen_HeadChef = () => {
 
         <View style={styles.itemsContainer}>
           <View style={styles.itemsHeaderContainer}>
-            <MaterialIcons name="restaurant-menu" size={20} color="green" />
+            <MaterialIcons name="restaurant-menu" size={20} color="#6200EA" />
             <Text style={styles.itemsHeader}>{getTranslation("items")} ({uniqueItemCount})</Text>
           </View>
 
