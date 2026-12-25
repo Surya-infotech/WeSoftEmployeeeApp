@@ -49,6 +49,9 @@ export const translateForLocale = (locale, key, params = {}) => {
     return translatedText;
 };
 
+export const LANGUAGE_CODE_STORAGE_KEY = 'wesoftemployeelanguagecode';
+export const LANGUAGE_NAME_STORAGE_KEY = 'wesoftemployeelanguage';
+
 // Create Translation Context
 const TranslationContext = createContext();
 
@@ -61,7 +64,7 @@ export const TranslationProvider = ({ children }) => {
 
     const loadStoredLocale = async () => {
         try {
-            const storedLanguageCode = await AsyncStorage.getItem('savoryopsemployeelanguagecode');
+            const storedLanguageCode = await AsyncStorage.getItem(LANGUAGE_CODE_STORAGE_KEY);
             if (storedLanguageCode && translations[storedLanguageCode]) {
                 setCurrentLocale(storedLanguageCode);
             }
@@ -73,7 +76,7 @@ export const TranslationProvider = ({ children }) => {
     const setAppLocale = useCallback(async (locale) => {
         if (translations[locale]) {
             setCurrentLocale(locale);
-            await AsyncStorage.setItem('savoryopsemployeelanguagecode', locale);
+            await AsyncStorage.setItem(LANGUAGE_CODE_STORAGE_KEY, locale);
         } else {
             console.log(`Locale "${locale}" not supported.`);
         }

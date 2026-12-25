@@ -25,7 +25,11 @@ import Logo from '../../../assets/EmployeeLogo.png';
 import { showToast } from "../../Components/Custom/Toast";
 import { clearEmployeeToken, setEmployeeToken } from "../../utils/secureTokenStorage";
 import { getLanguageFlag } from '../../constants/languages';
-import { useTranslation } from '../../context/translation';
+import {
+    LANGUAGE_CODE_STORAGE_KEY,
+    LANGUAGE_NAME_STORAGE_KEY,
+    useTranslation,
+} from '../../context/translation';
 import theme from '../../styles/theme';
 import {
     getEmployeePushToken,
@@ -377,12 +381,12 @@ const SignIn = () => {
                 return;
             }
             if (response.ok) {
-                const savedLanguageCode = await AsyncStorage.getItem('savoryopsemployeelanguagecode');
-                const savedLanguageName = await AsyncStorage.getItem('savoryopsemployeelangugage');
+                const savedLanguageCode = await AsyncStorage.getItem(LANGUAGE_CODE_STORAGE_KEY);
+                const savedLanguageName = await AsyncStorage.getItem(LANGUAGE_NAME_STORAGE_KEY);
                 await AsyncStorage.clear();
                 await clearEmployeeToken();
-                if (savedLanguageCode) await AsyncStorage.setItem('savoryopsemployeelanguagecode', savedLanguageCode);
-                if (savedLanguageName) await AsyncStorage.setItem('savoryopsemployeelangugage', savedLanguageName);
+                if (savedLanguageCode) await AsyncStorage.setItem(LANGUAGE_CODE_STORAGE_KEY, savedLanguageCode);
+                if (savedLanguageName) await AsyncStorage.setItem(LANGUAGE_NAME_STORAGE_KEY, savedLanguageName);
                 if (data.role) await AsyncStorage.setItem('employeerole', data.role);
                 if (data.employeename) await AsyncStorage.setItem('employeename', data.employeename);
                 if (data.token) {

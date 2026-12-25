@@ -2,7 +2,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CommonActions } from '@react-navigation/native';
 import Constants from 'expo-constants';
 import { showToast } from '../Components/Custom/Toast';
-import { translateForLocale } from '../context/translation';
+import {
+    LANGUAGE_CODE_STORAGE_KEY,
+    LANGUAGE_NAME_STORAGE_KEY,
+    translateForLocale,
+} from '../context/translation';
 import { resetNotificationState } from './notificationService';
 import {
     EMPLOYEE_PUSH_TOKEN_KEY,
@@ -12,8 +16,6 @@ import {
 import { clearEmployeeToken, getEmployeeToken } from './secureTokenStorage';
 
 const BASE64_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
-const LANGUAGE_CODE_STORAGE_KEY = 'savoryopsemployeelanguagecode';
-const LANGUAGE_NAME_STORAGE_KEY = 'savoryopsemployeelangugage';
 
 const EXCLUDED_AUTH_PATHS = [
     '/employee/general/signinphonesendotp',

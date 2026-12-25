@@ -7,7 +7,7 @@ import { LogBox, View, Text, ScrollView, TouchableOpacity, StyleSheet } from 're
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import App from './App';
-import { translateForLocale } from './src/context/translation';
+import { LANGUAGE_CODE_STORAGE_KEY, translateForLocale } from './src/context/translation';
 
 LogBox.ignoreLogs(["defaultProps will be removed from function components"]);
 
@@ -22,7 +22,7 @@ class RootErrorBoundary extends React.Component {
   }
 
   componentDidMount() {
-    AsyncStorage.getItem('savoryopsemployeelanguagecode')
+    AsyncStorage.getItem(LANGUAGE_CODE_STORAGE_KEY)
       .then((storedLocale) => {
         if (storedLocale) {
           this.setState({ locale: storedLocale });
