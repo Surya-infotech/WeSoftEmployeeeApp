@@ -193,7 +193,7 @@ const persistEmployeePushToken = async (
         },
         body: JSON.stringify({
             fcmToken: cleanPushToken,
-            device: `${Platform.OS === "ios" ? "iOS" : "Android"} Employee App`,
+            device: `${Platform.OS === "ios" ? "iOS" : "Android"} WeSoft Crew`,
         }),
     };
 

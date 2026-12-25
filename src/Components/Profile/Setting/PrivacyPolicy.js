@@ -54,7 +54,7 @@ const PrivacyPolicyScreen = () => {
                     <View style={styles.headerBadge}>
                         <MaterialIcons name="verified-user" size={15} color="#4B00B5" />
                         <Text style={styles.headerBadgeText}>
-                            Employee App Data Protection & Privacy Compliance
+                            WeSoft Crew Data Protection & Privacy Compliance
                         </Text>
                     </View>
 
@@ -74,7 +74,7 @@ const PrivacyPolicyScreen = () => {
                         </View>
                         <View style={styles.metaPill}>
                             <Text style={styles.metaLabel}>Version: </Text>
-                            <Text style={styles.metaValue}>2.4.0 (Employee App)</Text>
+                            <Text style={styles.metaValue}>1.0.0 (WeSoft Crew)</Text>
                         </View>
                         <View style={styles.metaPill}>
                             <Text style={styles.metaLabel}>Compliance: </Text>
@@ -98,12 +98,12 @@ const PrivacyPolicyScreen = () => {
 
                     <Text style={styles.paragraph}>
                         This Privacy Policy governs the collection, processing, storage, and protection of data within the{' '}
-                        <Text style={styles.boldText}>WeSoft Employee App</Text> (&ldquo;EmployeeApp&rdquo;) operated by WeSoft Technologies (&ldquo;WeSoft&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) and accessible at{' '}
+                        <Text style={styles.boldText}>WeSoft Crew</Text> mobile application (&ldquo;WeSoft Crew&rdquo;) operated by WeSoft Technologies (&ldquo;WeSoft&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) and accessible at{' '}
                         <Text style={styles.linkText} onPress={handleWebsitePress}>https://savoryops.com</Text>.
                     </Text>
 
                     <Text style={styles.paragraph}>
-                        Our EmployeeApp empowers restaurant staff—including Waiters, Cashiers, Chefs, Head Chefs, Hosts, and Delivery Drivers—to manage tableside orders, track kitchen tickets, reconcile cash drawers, coordinate shifts, and manage guest seatings efficiently.
+                        WeSoft Crew empowers restaurant staff—including Waiters, Cashiers, Chefs, Head Chefs, Hosts, and Delivery Drivers—to manage tableside orders, track kitchen tickets, reconcile cash drawers, coordinate shifts, and manage guest seatings efficiently.
                     </Text>
 
                     <View style={styles.gridContainer}>
@@ -193,7 +193,7 @@ const PrivacyPolicyScreen = () => {
                     </View>
 
                     <Text style={styles.paragraph}>
-                        We practice strict data minimization and only collect information required to operate the employee app and support restaurant workflows:
+                        We practice strict data minimization and only collect information required to operate WeSoft Crew and support restaurant workflows:
                     </Text>
 
                     <View style={styles.subsectionCard}>
@@ -497,7 +497,7 @@ const PrivacyPolicyScreen = () => {
                     <View style={styles.subsectionCard}>
                         <Text style={styles.subsectionTitle}>End-to-End Encryption</Text>
                         <Text style={styles.subText}>
-                            All data transmitted between the EmployeeApp and our cloud servers is encrypted using modern TLS 1.3 standards. All stored databases and asset volumes are encrypted at rest with AES-256.
+                            All data transmitted between WeSoft Crew and our cloud servers is encrypted using modern TLS 1.3 standards. All stored databases and asset volumes are encrypted at rest with AES-256.
                         </Text>
                     </View>
 

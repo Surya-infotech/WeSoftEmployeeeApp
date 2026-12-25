@@ -115,7 +115,7 @@ const AboutUsScreen = () => {
                             resizeMode="contain"
                         />
                     </View>
-                    <Text style={styles.appName}>{appDisplayName}</Text>
+                    <Text style={styles.appName}>{appDisplayName || 'WeSoft Crew'}</Text>
                     <Text style={styles.appTagline}>{getTranslation('employeemanagementandoperations')}</Text>
                 </View>
 
