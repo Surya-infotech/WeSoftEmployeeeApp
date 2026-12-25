@@ -2,6 +2,7 @@
   "expo": {
     "name": "WeSoft Crew",
     "slug": "wesoft-crew",
+    "owner": "vve-az-llc",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/EmployeeLogo.png",
@@ -35,7 +36,7 @@
     "extra": {
       "BACKEND_URL": "http://192.168.31.86:8081",
       "eas": {
-        "projectId": "561117af-3f4c-4438-893a-c8f5121db689"
+        "projectId": "e4a6c12f-6c70-4b4a-839e-e85c071ef93c"
       }
     },
     "plugins": [
