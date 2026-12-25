@@ -5,7 +5,7 @@ import { showToast } from '../Components/Custom/Toast';
 import { useTranslation } from '../context/translation';
 
 /** Emitted after branch currency keys are saved to AsyncStorage (menu API). */
-export const BRANCH_CURRENCY_UPDATED_EVENT = 'SavoryOpsBranchCurrencyUpdated';
+export const BRANCH_CURRENCY_UPDATED_EVENT = 'WeSoftBranchCurrencyUpdated';
 
 export const useCurrency = () => {
     const { getTranslation } = useTranslation();
