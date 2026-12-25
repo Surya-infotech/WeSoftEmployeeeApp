@@ -20,7 +20,7 @@ let registerInFlight = null;
 let registerInFlightToken = null;
 let didWarnExpoGoPush = false;
 
-export const EMPLOYEE_PUSH_TOKEN_KEY = "SAVORYOPS_EMPLOYEE_PUSH_TOKEN";
+export const EMPLOYEE_PUSH_TOKEN_KEY = "WESOFT_EMPLOYEE_PUSH_TOKEN";
 
 const isAndroidExpoGo = () =>
     Platform.OS === "android" && typeof isRunningInExpoGo === "function" && isRunningInExpoGo();
