@@ -37,7 +37,7 @@ const PrivacyPolicyScreen = () => {
     };
 
     const handleWebsitePress = () => {
-        Linking.openURL('https://savoryops.com').catch((err) =>
+        Linking.openURL('https://wesoft.az').catch((err) =>
             console.log('Error opening url:', err)
         );
     };
@@ -99,7 +99,7 @@ const PrivacyPolicyScreen = () => {
                     <Text style={styles.paragraph}>
                         This Privacy Policy governs the collection, processing, storage, and protection of data within the{' '}
                         <Text style={styles.boldText}>WeSoft Crew</Text> mobile application (&ldquo;WeSoft Crew&rdquo;) operated by VVE AZ LLC (&ldquo;WeSoft&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) and accessible at{' '}
-                        <Text style={styles.linkText} onPress={handleWebsitePress}>https://savoryops.com</Text>.
+                        <Text style={styles.linkText} onPress={handleWebsitePress}>https://wesoft.az</Text>.
                     </Text>
 
                     <Text style={styles.paragraph}>
