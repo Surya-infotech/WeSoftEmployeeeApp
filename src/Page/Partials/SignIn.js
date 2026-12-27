@@ -38,77 +38,6 @@ import {
 } from '../../utils/pushNotifications';
 
 const OTP_LENGTH = 6;
-const IS_DEMO_ENABLED = true;
-const DEFAULT_DEMO_OTP = IS_DEMO_ENABLED ? '123456' : '';
-
-const DEMO_ACCOUNTS = [
-    {
-        id: 'cashier',
-        roleKey: 'Cashier',
-        title: 'Cashier',
-        rawPhone: '+61298761006',
-        nationalNumber: '298761006',
-        countryCode: 'AU',
-        iconName: 'point-of-sale',
-        badgeBg: '#EDE5FF',
-        badgeColor: '#6200EA',
-    },
-    {
-        id: 'headchef',
-        roleKey: 'Head Chef',
-        title: 'Head Chef',
-        rawPhone: '+12125551002',
-        nationalNumber: '2125551002',
-        countryCode: 'US',
-        iconName: 'restaurant',
-        badgeBg: '#FFF3E0',
-        badgeColor: '#E65100',
-    },
-    {
-        id: 'chef',
-        roleKey: 'Chef',
-        title: 'Chef',
-        rawPhone: '+81355551010',
-        nationalNumber: '355551010',
-        countryCode: 'JP',
-        iconName: 'outdoor-grill',
-        badgeBg: '#FBE9E7',
-        badgeColor: '#D84315',
-    },
-    {
-        id: 'waiter',
-        roleKey: 'Waiter',
-        title: 'Waiter',
-        rawPhone: '+14165551008',
-        nationalNumber: '4165551008',
-        countryCode: 'CA',
-        iconName: 'room-service',
-        badgeBg: '#E3F2FD',
-        badgeColor: '#1565C0',
-    },
-    {
-        id: 'host',
-        roleKey: 'Host',
-        title: 'Host',
-        rawPhone: '+33142681012',
-        nationalNumber: '142681012',
-        countryCode: 'FR',
-        iconName: 'table-restaurant',
-        badgeBg: '#F3E5F5',
-        badgeColor: '#6A1B9A',
-    },
-    {
-        id: 'deliverydriver',
-        roleKey: 'Delivery Driver',
-        title: 'Delivery Driver',
-        rawPhone: '+97143621014',
-        nationalNumber: '43621014',
-        countryCode: 'AE',
-        iconName: 'delivery-dining',
-        badgeBg: '#EDE5FF',
-        badgeColor: '#6200EA',
-    },
-];
 
 const maskPhoneForDisplay = (raw) => {
     if (!raw || typeof raw !== 'string') return '';
@@ -129,9 +58,6 @@ const SignIn = () => {
     const [mobileNumber, setMobileNumber] = useState('');
     const [mobileNumberError, setMobileNumberError] = useState('');
     const [countryCode, setCountryCode] = useState('IN');
-    const [nationalNumber, setNationalNumber] = useState('');
-    const [phoneInputKey, setPhoneInputKey] = useState(0);
-    const [selectedDemoId, setSelectedDemoId] = useState(null);
     const [isOtpSent, setIsOtpSent] = useState(false);
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
@@ -447,23 +373,6 @@ const SignIn = () => {
         setOtpError('');
     };
 
-    const handleDemoLogin = async (demo) => {
-        if (!IS_DEMO_ENABLED || !DEFAULT_DEMO_OTP || loading) return;
-        if (isOtpSent) {
-            setIsOtpSent(false);
-            setOtp('');
-            setOtpError('');
-        }
-        setMobileNumberError('');
-        setCountryCode(demo.countryCode);
-        setNationalNumber(demo.nationalNumber);
-        setMobileNumber(demo.rawPhone);
-        setPhoneInputKey((prev) => prev + 1);
-        setSelectedDemoId(demo.id);
-
-        await verifyPhoneLogin(demo.rawPhone, DEFAULT_DEMO_OTP, false);
-    };
-
     const handleLanguagePress = () => navigation.navigate('Language');
 
     const handleAction = isOtpSent ? handleVerifyOtp : handleSendOtp;
@@ -646,20 +555,11 @@ const SignIn = () => {
                                         !!mobileNumberError && styles.phoneInputWrapperError,
                                     ]}>
                                         <PhoneInput
-                                            key={phoneInputKey}
                                             ref={phoneInput}
                                             defaultCode={countryCode}
-                                            defaultValue={nationalNumber}
                                             onChangeFormattedText={(text) => {
                                                 setMobileNumber(text);
                                                 if (mobileNumberError) setMobileNumberError('');
-                                                const matchingDemo = DEMO_ACCOUNTS.find(
-                                                    (d) => d.rawPhone === text || d.phone === text || d.nationalNumber === text
-                                                );
-                                                setSelectedDemoId(matchingDemo ? matchingDemo.id : null);
-                                            }}
-                                            onChangeText={(text) => {
-                                                setNationalNumber(text);
                                             }}
                                             onChangeCountry={(country) => {
                                                 setCountryCode(country.cca2);
@@ -728,90 +628,6 @@ const SignIn = () => {
                                 </LinearGradient>
                             </TouchableOpacity>
                         </View>
-
-                        {/* Demo Accounts Section - Displayed Below the Login Section (Dev only, hidden during OTP step) */}
-                        {IS_DEMO_ENABLED && !isOtpSent && (
-                            <View style={styles.demoCard}>
-                                <View style={styles.demoHeaderRow}>
-                                    <View style={styles.demoHeaderLeft}>
-                                        <View style={styles.demoIconBadge}>
-                                            <Feather name="zap" size={14} color={theme.colors.primaryDark} />
-                                        </View>
-                                        <View style={styles.demoHeaderTextCol}>
-                                            <Text style={styles.demoSectionTitle}>
-                                                {getTranslation("demoaccounts")}
-                                            </Text>
-                                            <Text style={styles.demoSectionSubtitle}>
-                                                {getTranslation("demoaccountshint")}
-                                            </Text>
-                                        </View>
-                                    </View>
-                                    <View style={styles.demoOtpBadge}>
-                                        <Feather name="key" size={10} color={theme.colors.primaryDark} style={styles.demoOtpIcon} />
-                                        <Text style={styles.demoOtpBadgeText}>{getTranslation("masterotp")}</Text>
-                                    </View>
-                                </View>
-
-                                {/* 2-Column Responsive Grid of Demo Roles */}
-                                <View style={styles.demoGrid}>
-                                    {DEMO_ACCOUNTS.map((demo) => {
-                                        const isSelected = selectedDemoId === demo.id;
-                                        const isDemoLoading = loading && isSelected;
-                                        return (
-                                            <TouchableOpacity
-                                                key={demo.id}
-                                                activeOpacity={0.75}
-                                                disabled={loading}
-                                                onPress={() => handleDemoLogin(demo)}
-                                                style={[
-                                                    styles.demoRoleButton,
-                                                    isSelected && styles.demoRoleButtonSelected,
-                                                    loading && !isSelected && styles.demoRoleButtonDisabled,
-                                                ]}
-                                            >
-                                                <View
-                                                    style={[
-                                                        styles.demoRoleIconBox,
-                                                        { backgroundColor: isSelected ? theme.colors.primaryDark : demo.badgeBg },
-                                                    ]}
-                                                >
-                                                    {isDemoLoading ? (
-                                                        <ActivityIndicator size="small" color="#FFFFFF" />
-                                                    ) : (
-                                                        <MaterialIcons
-                                                            name={demo.iconName}
-                                                            size={16}
-                                                            color={isSelected ? '#FFFFFF' : demo.badgeColor}
-                                                        />
-                                                    )}
-                                                </View>
-                                                <Text
-                                                    style={[
-                                                        styles.demoRoleTitle,
-                                                        isSelected && styles.demoRoleTitleSelected,
-                                                    ]}
-                                                    numberOfLines={1}
-                                                >
-                                                    {getTranslation(demo.roleKey)}
-                                                </Text>
-                                                {isSelected && !isDemoLoading && (
-                                                    <View style={styles.selectedCheckBadge}>
-                                                        <Feather name="check" size={10} color="#FFFFFF" />
-                                                    </View>
-                                                )}
-                                            </TouchableOpacity>
-                                        );
-                                    })}
-                                </View>
-
-                                <View style={styles.demoFootnoteRow}>
-                                    <Feather name="info" size={12} color={theme.colors.textTertiary} style={styles.demoFootnoteIcon} />
-                                    <Text style={styles.demoFootnoteText}>
-                                        {getTranslation("taptoautofill")} • {getTranslation("masterotphint")}
-                                    </Text>
-                                </View>
-                            </View>
-                        )}
                     </View>
                 </ScrollView>
             </KeyboardAvoidingView>
@@ -823,15 +639,6 @@ const styles = StyleSheet.create({
     safeArea: {
         flex: 1,
         backgroundColor: '#F5F6FA',
-    },
-    demoOtpIcon: {
-        marginRight: 3,
-    },
-    demoRoleButtonDisabled: {
-        opacity: 0.6,
-    },
-    demoFootnoteIcon: {
-        marginRight: 5,
     },
     keyboardView: {
         flex: 1,
@@ -1206,142 +1013,6 @@ const styles = StyleSheet.create({
     },
     buttonArrowIcon: {
         marginLeft: 8,
-    },
-    demoCard: {
-        backgroundColor: '#FFFFFF',
-        borderRadius: 22,
-        padding: 16,
-        marginTop: 18,
-        borderWidth: 1,
-        borderColor: '#E2E4EB',
-        shadowColor: '#100B29',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.05,
-        shadowRadius: 12,
-        elevation: 2,
-    },
-    demoHeaderRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        marginBottom: 14,
-        paddingBottom: 10,
-        borderBottomWidth: 1,
-        borderBottomColor: '#E2E4EB',
-    },
-    demoHeaderLeft: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        flex: 1,
-        marginRight: 8,
-    },
-    demoIconBadge: {
-        width: 28,
-        height: 28,
-        borderRadius: 14,
-        backgroundColor: '#EDE5FF',
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginRight: 8,
-    },
-    demoHeaderTextCol: {
-        flex: 1,
-    },
-    demoSectionTitle: {
-        fontSize: 14,
-        fontWeight: theme.fontWeights.bold,
-        color: '#100B29',
-        fontFamily: theme.fontFamily.default,
-        letterSpacing: -0.2,
-    },
-    demoSectionSubtitle: {
-        fontSize: 11,
-        color: theme.colors.textTertiary,
-        fontFamily: theme.fontFamily.default,
-        marginTop: 1,
-    },
-    demoOtpBadge: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        backgroundColor: '#EDE5FF',
-        paddingHorizontal: 8,
-        paddingVertical: 4,
-        borderRadius: 12,
-        borderWidth: 1,
-        borderColor: '#C8B6FF',
-    },
-    demoOtpBadgeText: {
-        fontSize: 11,
-        fontWeight: theme.fontWeights.bold,
-        color: theme.colors.primaryDark,
-        fontFamily: theme.fontFamily.default,
-    },
-    demoGrid: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'space-between',
-    },
-    demoRoleButton: {
-        width: '48.5%',
-        flexDirection: 'row',
-        alignItems: 'center',
-        backgroundColor: '#F5F6FA',
-        borderRadius: 12,
-        paddingVertical: 10,
-        paddingHorizontal: 10,
-        marginBottom: 8,
-        borderWidth: 1.5,
-        borderColor: '#E2E4EB',
-    },
-    demoRoleButtonSelected: {
-        borderColor: theme.colors.primaryDark,
-        backgroundColor: '#EDE5FF',
-        shadowColor: theme.colors.primaryDark,
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.12,
-        shadowRadius: 6,
-        elevation: 2,
-    },
-    demoRoleIconBox: {
-        width: 30,
-        height: 30,
-        borderRadius: 8,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginRight: 8,
-    },
-    selectedCheckBadge: {
-        width: 16,
-        height: 16,
-        borderRadius: 8,
-        backgroundColor: theme.colors.primaryDark,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginLeft: 4,
-    },
-    demoRoleTitle: {
-        flex: 1,
-        fontSize: 12.5,
-        fontWeight: theme.fontWeights.bold,
-        color: '#100B29',
-        fontFamily: theme.fontFamily.default,
-    },
-    demoRoleTitleSelected: {
-        color: theme.colors.primaryDark,
-    },
-    demoFootnoteRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginTop: 4,
-        paddingTop: 8,
-        borderTopWidth: 1,
-        borderTopColor: '#E2E4EB',
-    },
-    demoFootnoteText: {
-        fontSize: 11,
-        color: theme.colors.textTertiary,
-        fontFamily: theme.fontFamily.default,
     },
 });
 
