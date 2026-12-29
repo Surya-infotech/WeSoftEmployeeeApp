@@ -19,13 +19,16 @@
       "googleServicesFile": "./google-services.json",
       "permissions": [
         "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO",
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.ACCESS_COARSE_LOCATION"
       ],
       "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
         "android.permission.READ_MEDIA_IMAGES",
-        "android.permission.READ_MEDIA_VIDEO"
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_BACKGROUND_LOCATION"
       ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/EmployeeLogo.png",
@@ -58,7 +61,8 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow WeSoft Crew to access your camera to scan QR codes"
+          "cameraPermission": "Allow WeSoft Crew to access your camera to scan QR codes",
+          "recordAudioAndroid": false
         }
       ],
       [
