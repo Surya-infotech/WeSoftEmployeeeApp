@@ -31,7 +31,7 @@ const CustomerSearchScreen = () => {
   const { orderData } = route.params || {};
   const [phoneNumber, setPhoneNumber] = useState('');
   const [formattedPhoneNumber, setFormattedPhoneNumber] = useState('');
-  const [countryCode, setCountryCode] = useState('IN');
+  const [countryCode, setCountryCode] = useState('AZ');
   const [customer, setCustomer] = useState(null);
   const [guestSummary, setGuestSummary] = useState(null);
   const [isSearching, setIsSearching] = useState(false);

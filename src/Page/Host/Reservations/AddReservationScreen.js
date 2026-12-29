@@ -50,7 +50,7 @@ const AddReservationScreen = () => {
   const [custName, setCustName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [formattedPhoneNumber, setFormattedPhoneNumber] = useState("");
-  const [countryCode, setCountryCode] = useState("IN");
+  const [countryCode, setCountryCode] = useState("AZ");
   const [resDate, setResDate] = useState(todayStr);
   const [resTime, setResTime] = useState(getInitialReservationTime);
   const [showDatePicker, setShowDatePicker] = useState(false);

@@ -63,7 +63,7 @@ const CashierCheckoutScreen = () => {
 
   const [phoneNumber, setPhoneNumber] = useState('');
   const [formattedPhoneNumber, setFormattedPhoneNumber] = useState('');
-  const [countryCode, setCountryCode] = useState('IN');
+  const [countryCode, setCountryCode] = useState('AZ');
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const isDeliveryOrder = orderType === 'Delivery';
   const isDineIn =
