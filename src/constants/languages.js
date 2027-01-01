@@ -10,6 +10,7 @@ const LANGUAGES = [
     { code: 'pt', name: 'Portuguese', flag: '🇵🇹' },
     { code: 'pl', name: 'Polish', flag: '🇵🇱' },
     { code: 'ar', name: 'Arabic', flag: '🇸🇦' },
+    { code: 'az', name: 'Azerbaijani', flag: '🇦🇿' },
     { code: 'zh-CN', name: 'Chinese (S)', flag: '🇨🇳' },
     { code: 'zh-TW', name: 'Chinese (T)', flag: '🇹🇼' },
     { code: 'fa', name: 'Farsi', flag: '🇮🇷' },

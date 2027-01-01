@@ -11,6 +11,7 @@ import es from '../Translations/Spanish';
 import pt from '../Translations/Portuguese';
 import pl from '../Translations/Polish';
 import ar from '../Translations/Arabic';
+import az from '../Translations/Azerbaijani';
 import zhCN from '../Translations/ChineseS';
 import zhTW from '../Translations/ChineseT';
 import fa from '../Translations/Farsi';
@@ -19,7 +20,7 @@ import ptBR from '../Translations/PortugueseBrazil';
 import tr from '../Translations/Turkish';
 import ro from '../Translations/Romanian';
 
-const translations = { en, es, fr, de, nl, el, it, ru, pt, pl, ar, 'zh-CN': zhCN, 'zh-TW': zhTW, fa, et, 'pt-BR': ptBR, tr, ro };
+const translations = { en, es, fr, de, nl, el, it, ru, pt, pl, ar, az, 'zh-CN': zhCN, 'zh-TW': zhTW, fa, et, 'pt-BR': ptBR, tr, ro };
 
 const lowerTranslations = Object.fromEntries(
     Object.entries(translations).map(([loc, dict]) => [
